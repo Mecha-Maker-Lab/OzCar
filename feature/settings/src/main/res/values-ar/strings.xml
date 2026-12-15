@@ -47,7 +47,7 @@
     <string name="root_status">صلاحية root</string>
     <string name="root_granted">ممنوحة</string>
     <string name="root_denied">مرفوضة. افتح Magisk أو KernelSU أو APatch واسمح لـ OzCar، ثم اضغط «منح root» مرة أخرى.</string>
-    <string name="root_unavailable">لم يُعثر على root (Magisk أو KernelSU أو APatch).</string>
+    <string name="root_unavailable">لم يستجب root. إن كنت تستخدم KernelSU أو APatch ففعّل OzCar من تبويب Superuser فيه، ثم اضغط «منح root».</string>
     <string name="root_unknown">لم يُفحص بعد</string>
     <string name="root_checking">جارٍ الفحص…</string>
     <string name="root_grant">منح root</string>

@@ -46,10 +46,28 @@ subprojects {
 // نفحص كل وحدة على حدة (dependencyCheckAnalyze) لأن الفحص المجمّع يحلّ تبعيات وحدات أخرى
 // وهذا ممنوع في Gradle 9. ونفحص فقط ما يُشحن داخل التطبيق (release runtime).
 allprojects {
+    // رفع مكتبات ضمنية قديمة فيها ثغرات معروفة إلى إصدارات آمنة.
+    // فقط على ما يُشحن داخل التطبيق: أدوات البناء (مثل Lint) تحتاج إصداراتها الخاصة.
+    configurations.matching { c ->
+        (c.name.endsWith("RuntimeClasspath") || c.name.endsWith("CompileClasspath") || c.name in setOf("runtimeClasspath", "compileClasspath")) &&
+            !c.name.contains("Test") && !c.name.startsWith("lint")
+    }.configureEach {
+        resolutionStrategy.eachDependency {
+            if (requested.group == "com.google.guava" && requested.name == "guava") {
+                useVersion(rootProject.libs.versions.guava.get())
+                because("CVE-2023-2976 وCVE-2020-8908 في الإصدارات القديمة")
+            }
+            if (requested.group == "org.jetbrains.kotlin" && requested.name in setOf("kotlin-stdlib-jdk7", "kotlin-stdlib-jdk8")) {
+                useVersion(rootProject.libs.versions.kotlin.get())
+                because("توحيد إصدار Kotlin وتجنّب إصدارات قديمة فيها ثغرات")
+            }
+        }
+    }
     apply(plugin = rootProject.libs.plugins.dependency.check.get().pluginId)
     configure<org.owasp.dependencycheck.gradle.extension.DependencyCheckExtension> {
         failBuildOnCVSS = 7f
         formats = listOf("HTML", "SARIF")
+        suppressionFile = rootProject.file("config/owasp/suppressions.xml").path
         val nvdKey = System.getenv("NVD_API_KEY").orEmpty()
         if (nvdKey.isNotBlank()) {
             nvd.apiKey = nvdKey
