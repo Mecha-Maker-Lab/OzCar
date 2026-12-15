@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OzCar</string>
+    <string name="splash_description">OzCar by MMLab</string>
+    <string name="welcome_title">Hi, I am Oz</string>
+    <string name="welcome_subtitle">I put your favorite phone apps on your car screen.</string>
+    <string name="welcome_skip">Skip</string>
+    <string name="oz_description">Oz the robot waving</string>
+    <string name="share_text">OzCar shows your favorite phone apps on the Android Auto screen.</string>
+    <string name="share_title">Share OzCar</string>
+    <string name="contact_subject">OzCar feedback</string>
+    <string name="contact_body_info">App version: %1$s\nAndroid: %2$s\nDevice: %3$s\n\n</string>
+    <string name="no_app_to_open">No app can open this. Install a browser or an email app.</string>
+    <string name="safe_mode_title">Safe mode</string>
+    <string name="safe_mode_message">OzCar closed unexpectedly twice. Sync and ads are paused for this session.</string>
+    <string name="ad_label">Ad</string>
+</resources>

@@ -72,6 +72,7 @@
     <string name="mic_denied">الميكروفون غير مسموح، لذا أُخفي الإدخال الصوتي.</string>
 
     <string name="language">اللغة</string>
+    <string name="language_system">لغة الهاتف</string>
     <string name="language_ar">العربية</string>
     <string name="language_en">English</string>
     <string name="theme">السمة</string>

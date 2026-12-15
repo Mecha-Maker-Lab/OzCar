@@ -16,7 +16,7 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "OzCar"
-//TMP include(":app")
+include(":app")
 include(":core:domain")
 include(":core:data")
 include(":core:root")

@@ -275,7 +275,7 @@ private fun AppearanceSection(state: SettingsUiState, onEvent: (SettingsEvent) -
     SectionHeader(stringResource(R.string.section_appearance))
     PillChoice(
         stringResource(R.string.language),
-        listOf(AppLanguage.ARABIC to stringResource(R.string.language_ar), AppLanguage.ENGLISH to stringResource(R.string.language_en)),
+        listOf(AppLanguage.SYSTEM to stringResource(R.string.language_system), AppLanguage.ARABIC to stringResource(R.string.language_ar), AppLanguage.ENGLISH to stringResource(R.string.language_en)),
         state.settings.language,
     ) { onEvent(SettingsEvent.Language(it)) }
     PillChoice(
@@ -312,7 +312,7 @@ private fun SyncSection(state: SettingsUiState, host: SettingsHost, onEvent: (Se
     val lastText = if (last == null) {
         stringResource(R.string.sync_never)
     } else {
-        stringResource(R.string.sync_last, TimeFormat.relative(res, last, state.now, state.settings.language.tag))
+        stringResource(R.string.sync_last, TimeFormat.relative(res, last, state.now, state.languageTag))
     }
     Text(lastText, style = MaterialTheme.typography.bodyMedium, color = c.ink)
     state.appState.syncError?.let { error ->
@@ -344,7 +344,7 @@ private fun AdsSection(state: SettingsUiState, host: SettingsHost, onEvent: (Set
     SectionHeader(stringResource(R.string.section_ads))
     if (state.adFree) {
         Text(
-            stringResource(R.string.ads_free_until, TimeFormat.timeOfDay(state.appState.adFreeUntil, state.settings.language.tag)),
+            stringResource(R.string.ads_free_until, TimeFormat.timeOfDay(state.appState.adFreeUntil, state.languageTag)),
             style = MaterialTheme.typography.bodyMedium,
             color = Oz.colors.success,
         )

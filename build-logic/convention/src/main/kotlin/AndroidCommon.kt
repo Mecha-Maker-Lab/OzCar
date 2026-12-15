@@ -10,7 +10,8 @@ import org.gradle.kotlin.dsl.withType
  */
 internal fun Project.configureAndroidCommon(extension: CommonExtension) {
     extension.apply {
-        compileSdk = Sdk.COMPILE
+        // أحدث منصة مستقرة 37.2 (مكتبات Compose الحالية تتطلب 37.1 على الأقل)
+        compileSdk { version = release(Sdk.COMPILE) { minorApiLevel = Sdk.COMPILE_MINOR } }
         defaultConfig.minSdk = Sdk.MIN
         compileOptions.sourceCompatibility = JavaVersion.VERSION_17
         compileOptions.targetCompatibility = JavaVersion.VERSION_17

@@ -75,6 +75,7 @@
     <string name="mic_denied">Microphone is off. Voice input is hidden.</string>
 
     <string name="language">Language</string>
+    <string name="language_system">Phone language</string>
     <string name="language_ar">العربية</string>
     <string name="language_en">English</string>
     <string name="theme">Theme</string>

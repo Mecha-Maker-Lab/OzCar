@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- النسخ الاحتياطي التلقائي (Android 11 وأقدم): الإعدادات والمفضلة فقط، بلا سجل الأعطال ولا الحالة المحلية -->
+<full-backup-content>
+    <include domain="file" path="datastore/settings.preferences_pb" />
+    <include domain="file" path="datastore/favorites.preferences_pb" />
+    <include domain="file" path="favorites_backup.json" />
+</full-backup-content>

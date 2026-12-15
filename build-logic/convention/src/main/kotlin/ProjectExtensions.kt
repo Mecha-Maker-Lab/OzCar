@@ -9,8 +9,9 @@ internal val Project.libs: VersionCatalog
 
 /** ثوابت المنصة المشتركة لكل الوحدات. */
 internal object Sdk {
-    // نترجم على أحدث واجهة مستقرة، ونستهدف متطلب Google Play الحالي، والحد الأدنى Android 10 حسب طلب OzCar
+    // نترجم ونستهدف أحدث واجهة مستقرة (طلب OzCar)، والحد الأدنى Android 10
     const val COMPILE = 37
-    const val TARGET = 36
+    const val COMPILE_MINOR = 2
+    const val TARGET = 37
     const val MIN = 29
 }

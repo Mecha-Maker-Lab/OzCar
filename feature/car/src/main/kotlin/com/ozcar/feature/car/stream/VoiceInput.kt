@@ -35,7 +35,10 @@ class VoiceInput(
         if (!granted) return Start.NO_PERMISSION
         if (!SpeechRecognizer.isRecognitionAvailable(context)) return Start.UNAVAILABLE
         scope.launch {
-            val language = if (settings.settings.first().language == AppLanguage.ARABIC) "ar-SA" else "en-US"
+            val chosen = settings.settings.first().language
+            // لغة التعرف: المختارة، أو لغة الهاتف إن كانت "حسب النظام"
+            val arabic = chosen == AppLanguage.ARABIC || (chosen == AppLanguage.SYSTEM && java.util.Locale.getDefault().language == "ar")
+            val language = if (arabic) "ar-SA" else "en-US"
             recognizer?.destroy()
             recognizer = SpeechRecognizer.createSpeechRecognizer(context).apply {
                 setRecognitionListener(listener)

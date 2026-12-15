@@ -50,6 +50,10 @@ data class SettingsUiState(
     val now: Long = 0L,
 ) {
     val adFree: Boolean get() = appState.adFreeUntil > now
+
+    /** وسم اللغة الفعلي للتنسيق: المختارة أو لغة الهاتف. */
+    val languageTag: String
+        get() = settings.language.tag.ifEmpty { if (java.util.Locale.getDefault().language == "ar") "ar" else "en" }
 }
 
 sealed interface SettingsEvent {

@@ -19,8 +19,8 @@ data class InstalledApp(
     val label: String,
 )
 
-/** لغة الواجهة؛ العربية افتراضيًا عند أول تشغيل. */
-enum class AppLanguage(val tag: String) { ARABIC("ar"), ENGLISH("en") }
+/** لغة الواجهة؛ تتبع لغة الهاتف افتراضيًا (SYSTEM)، ويمكن فرض العربية أو الإنجليزية. */
+enum class AppLanguage(val tag: String) { SYSTEM(""), ARABIC("ar"), ENGLISH("en") }
 
 /** مظهر الهاتف: يتبع النظام افتراضيًا. */
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
@@ -42,7 +42,7 @@ enum class InputMethod {
 
 /** إعدادات المستخدم كاملة. */
 data class AppSettings(
-    val language: AppLanguage = AppLanguage.ARABIC,
+    val language: AppLanguage = AppLanguage.SYSTEM,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val darkStyle: DarkStyle = DarkStyle.PURE_BLACK,
     val inputMethods: Set<InputMethod> = setOf(InputMethod.PHONE_KEYBOARD),

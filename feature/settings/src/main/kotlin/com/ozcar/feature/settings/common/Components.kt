@@ -7,6 +7,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -86,13 +88,15 @@ internal fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> U
 }
 
 // مجموعة خيارات على شكل كبسولات متجاورة (لغة، سمة، نمط داكن)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun <T> PillChoice(label: String, options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
     val c = Oz.colors
     Column(Modifier.fillMaxWidth().padding(vertical = Spacing.xs)) {
         Text(label, style = MaterialTheme.typography.bodyLarge, color = c.ink)
         Spacer(Modifier.size(Spacing.sm))
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        // FlowRow حتى تلتف الخيارات على الشاشات الضيقة وبالخط المكبّر 200%
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             options.forEach { (value, text) ->
                 val isSelected = value == selected
                 Box(
