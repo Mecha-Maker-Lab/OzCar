@@ -48,11 +48,8 @@ class SyncScheduler @Inject constructor(@ApplicationContext private val context:
 
 /** عامل المزامنة: يعيد المحاولة عند انقطاع الشبكة فقط؛ الأخطاء الأخرى تُعرض في الإعدادات. */
 @HiltWorker
-class SyncWorker @AssistedInject constructor(
-    @Assisted context: Context,
-    @Assisted params: WorkerParameters,
-    private val sync: SyncRepository,
-) : CoroutineWorker(context, params) {
+class SyncWorker @AssistedInject constructor(@Assisted context: Context, @Assisted params: WorkerParameters, private val sync: SyncRepository) :
+    CoroutineWorker(context, params) {
     override suspend fun doWork(): Result = when (val r = sync.syncNow()) {
         is Outcome.Success -> Result.success()
         is Outcome.Failure -> if (r.error == AppError.Offline) Result.retry() else Result.failure()

@@ -58,19 +58,18 @@ import kotlin.math.roundToInt
  * مزاحة 4dp للأسفل و4dp نحو جهة النهاية (تنعكس في RTL).
  * عند الضغط [pressed]=1 يتحرك العنصر فوق ظله فيختفي الظل، والظل نفسه يبقى في مكانه.
  */
-fun Modifier.hardShadow(shape: Shape, color: Color, pressed: Float = 0f, offset: Dp = HardShadow.offset): Modifier =
-    this
-        .layout { measurable, constraints ->
-            val placeable = measurable.measure(constraints)
-            val o = offset.toPx() * pressed
-            val dx = if (layoutDirection == LayoutDirection.Rtl) -o else o
-            layout(placeable.width, placeable.height) { placeable.place(dx.roundToInt(), o.roundToInt()) }
-        }
-        .drawBehind {
-            val o = offset.toPx() * (1f - pressed)
-            val dx = if (layoutDirection == LayoutDirection.Rtl) -o else o
-            translate(dx, o) { drawOutline(shape.createOutline(size, layoutDirection, this), color) }
-        }
+fun Modifier.hardShadow(shape: Shape, color: Color, pressed: Float = 0f, offset: Dp = HardShadow.offset): Modifier = this
+    .layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        val o = offset.toPx() * pressed
+        val dx = if (layoutDirection == LayoutDirection.Rtl) -o else o
+        layout(placeable.width, placeable.height) { placeable.place(dx.roundToInt(), o.roundToInt()) }
+    }
+    .drawBehind {
+        val o = offset.toPx() * (1f - pressed)
+        val dx = if (layoutDirection == LayoutDirection.Rtl) -o else o
+        translate(dx, o) { drawOutline(shape.createOutline(size, layoutDirection, this), color) }
+    }
 
 /** يرسم برغيين صغيرين في الزاويتين العلويتين فقط (علامة بطاقات العائلة). */
 fun Modifier.topRivets(color: Color): Modifier = drawWithContent {
@@ -119,11 +118,7 @@ fun RivetedCard(
 
 /** عنصر قائمة صغير: حد 1dp، بلا ظل وبلا براغي. */
 @Composable
-fun PlainItem(
-    modifier: Modifier = Modifier,
-    onClick: (() -> Unit)? = null,
-    content: @Composable RowScope.() -> Unit,
-) {
+fun PlainItem(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable RowScope.() -> Unit) {
     val c = Oz.colors
     val shape = RoundedCornerShape(Radii.field)
     val click = if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier
@@ -145,14 +140,7 @@ fun PlainItem(
  * [icon] معرّف مورد أيقونة اختيارية.
  */
 @Composable
-fun PillButton(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    icon: Int? = null,
-    filled: Boolean = true,
-) {
+fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, icon: Int? = null, filled: Boolean = true) {
     val c = Oz.colors
     val interaction = remember { MutableInteractionSource() }
     val isPressed by interaction.collectIsPressedAsState()

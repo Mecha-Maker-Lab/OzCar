@@ -35,30 +35,39 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import java.util.UUID
+import javax.inject.Qualifier
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import java.util.UUID
-import javax.inject.Qualifier
-import javax.inject.Singleton
 
-@Qualifier @Retention(AnnotationRetention.BINARY) annotation class SettingsStore
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class SettingsStore
 
-@Qualifier @Retention(AnnotationRetention.BINARY) annotation class FavoritesStore
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class FavoritesStore
 
-@Qualifier @Retention(AnnotationRetention.BINARY) annotation class StateStore
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class StateStore
 
 /** توفير المخازن والموزّعات ومصادر الوقت والمعرّفات لطبقة البيانات. */
 @Module
 @InstallIn(SingletonComponent::class)
 object DataProvidesModule {
     // المكان الوحيد الذي تُكتب فيه الموزّعات صراحة؛ بقية الشيفرة تحقنها
-    @Provides @IoDispatcher fun ioDispatcher(): CoroutineDispatcher = Dispatchers.IO
+    @Provides @IoDispatcher
+    fun ioDispatcher(): CoroutineDispatcher = Dispatchers.IO
 
-    @Provides @DefaultDispatcher fun defaultDispatcher(): CoroutineDispatcher = Dispatchers.Default
+    @Provides @DefaultDispatcher
+    fun defaultDispatcher(): CoroutineDispatcher = Dispatchers.Default
 
-    @Provides @MainDispatcher fun mainDispatcher(): CoroutineDispatcher = Dispatchers.Main
+    @Provides @MainDispatcher
+    fun mainDispatcher(): CoroutineDispatcher = Dispatchers.Main
 
     @Provides @Singleton @ApplicationScope
     fun appScope(@DefaultDispatcher dispatcher: CoroutineDispatcher): CoroutineScope = CoroutineScope(SupervisorJob() + dispatcher)
@@ -76,13 +85,12 @@ object DataProvidesModule {
 
     /** المفضلة: ملف تالف = استعادة من النسخة الاحتياطية المحلية، وإلا البدء من جديد. */
     @Provides @Singleton @FavoritesStore
-    fun favoritesStore(@ApplicationContext c: Context, backup: FavoritesBackup): DataStore<Preferences> =
-        PreferenceDataStoreFactory.create(
-            corruptionHandler = ReplaceFileCorruptionHandler {
-                backup.readBlocking()?.let { mutablePreferencesOf(DataStoreFavoritesRepository.KEY to it) } ?: emptyPreferences()
-            },
-            produceFile = { c.preferencesDataStoreFile("favorites") },
-        )
+    fun favoritesStore(@ApplicationContext c: Context, backup: FavoritesBackup): DataStore<Preferences> = PreferenceDataStoreFactory.create(
+        corruptionHandler = ReplaceFileCorruptionHandler {
+            backup.readBlocking()?.let { mutablePreferencesOf(DataStoreFavoritesRepository.KEY to it) } ?: emptyPreferences()
+        },
+        produceFile = { c.preferencesDataStoreFile("favorites") },
+    )
 
     @Provides @Singleton @StateStore
     fun stateStore(@ApplicationContext c: Context): DataStore<Preferences> = PreferenceDataStoreFactory.create(

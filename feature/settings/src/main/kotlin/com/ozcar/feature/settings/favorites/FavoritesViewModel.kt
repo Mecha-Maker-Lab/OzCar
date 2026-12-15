@@ -12,6 +12,7 @@ import com.ozcar.core.domain.usecase.ObserveFavoritesUseCase
 import com.ozcar.core.domain.usecase.RemoveFavoriteUseCase
 import com.ozcar.core.domain.usecase.RestoreFavoriteUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -24,7 +25,6 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** عنصر مفضّل جاهز للعرض. [label] فارغ إن لم يعد التطبيق مثبتًا. */
 data class FavoriteItem(val id: String, val packageName: String, val label: String?)
@@ -80,6 +80,7 @@ class FavoritesViewModel @Inject constructor(
     fun onEvent(event: FavoritesEvent) {
         when (event) {
             is FavoritesEvent.Move -> viewModelScope.launch { changed(move(event.from, event.to)) }
+
             is FavoritesEvent.Remove -> viewModelScope.launch {
                 val label = (state.value as? FavoritesUiState.Ready)?.items?.firstOrNull { it.id == event.id }
                     ?.let { it.label ?: it.packageName }.orEmpty()
@@ -90,10 +91,12 @@ class FavoritesViewModel @Inject constructor(
                     effects.send(FavoritesEffect.Removed(label))
                 }
             }
+
             FavoritesEvent.Undo -> viewModelScope.launch {
                 lastRemoved?.let { changed(restore(it)) }
                 lastRemoved = null
             }
+
             FavoritesEvent.Retry -> retry.value++
         }
     }

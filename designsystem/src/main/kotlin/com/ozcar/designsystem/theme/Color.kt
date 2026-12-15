@@ -90,7 +90,9 @@ val PureBlackOzColors = OzColors(
 
 /** الداكن بنمط "أسود ناعم". */
 val SoftBlackOzColors = PureBlackOzColors.copy(
-    background = Palette.SoftBlack, surface = Palette.SoftBlackSurface, surfaceMuted = Color(0xFF232328),
+    background = Palette.SoftBlack,
+    surface = Palette.SoftBlackSurface,
+    surfaceMuted = Color(0xFF232328),
     hovered = Color(0xFF26262B),
 )
 

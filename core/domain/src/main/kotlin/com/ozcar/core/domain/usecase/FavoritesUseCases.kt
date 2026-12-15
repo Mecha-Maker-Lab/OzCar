@@ -10,24 +10,20 @@ import com.ozcar.core.domain.result.Outcome
 import com.ozcar.core.domain.text.ArabicSearch
 import com.ozcar.core.domain.time.Clock
 import com.ozcar.core.domain.time.IdGenerator
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
-import javax.inject.Inject
 
 /** مفضّلة جاهزة للعرض: السجل مع اسم التطبيق إن كان ما زال مثبتًا. */
 data class FavoriteEntry(val favorite: FavoriteApp, val label: String?)
 
 /** يراقب المفضلة الظاهرة بالترتيب، مع أسماء التطبيقات المثبتة. */
-class ObserveFavoritesUseCase @Inject constructor(
-    private val favorites: FavoritesRepository,
-    private val installed: InstalledAppsRepository,
-) {
-    operator fun invoke(): Flow<List<FavoriteEntry>> =
-        combine(favorites.favorites, flow { emit(installed.launchableApps()) }) { favs, apps ->
-            val labels = apps.associate { it.packageName to it.label }
-            favs.map { FavoriteEntry(it, labels[it.packageName]) }
-        }
+class ObserveFavoritesUseCase @Inject constructor(private val favorites: FavoritesRepository, private val installed: InstalledAppsRepository) {
+    operator fun invoke(): Flow<List<FavoriteEntry>> = combine(favorites.favorites, flow { emit(installed.launchableApps()) }) { favs, apps ->
+        val labels = apps.associate { it.packageName to it.label }
+        favs.map { FavoriteEntry(it, labels[it.packageName]) }
+    }
 }
 
 /** يبحث في التطبيقات المثبتة (يتجاهل التشكيل ويطبّع الهمزات)، مرتبة أبجديًا. */
@@ -63,10 +59,7 @@ class AddFavoriteUseCase @Inject constructor(
 }
 
 /** يحذف مفضّلة حذفًا ناعمًا ويعيد ترقيم الباقي. يعيد السجل المحذوف لدعم "تراجع". */
-class RemoveFavoriteUseCase @Inject constructor(
-    private val repo: FavoritesRepository,
-    private val clock: Clock,
-) {
+class RemoveFavoriteUseCase @Inject constructor(private val repo: FavoritesRepository, private val clock: Clock) {
     suspend operator fun invoke(id: String): Outcome<FavoriteApp?> {
         val now = clock.nowUtcMillis()
         val all = repo.allRecords()
@@ -82,10 +75,7 @@ class RemoveFavoriteUseCase @Inject constructor(
 }
 
 /** يعيد مفضّلة محذوفة إلى موضعها السابق (زر "تراجع"). */
-class RestoreFavoriteUseCase @Inject constructor(
-    private val repo: FavoritesRepository,
-    private val clock: Clock,
-) {
+class RestoreFavoriteUseCase @Inject constructor(private val repo: FavoritesRepository, private val clock: Clock) {
     suspend operator fun invoke(removed: FavoriteApp): Outcome<Unit> {
         val now = clock.nowUtcMillis()
         val all = repo.allRecords().filterNot { it.id == removed.id }
@@ -98,10 +88,7 @@ class RestoreFavoriteUseCase @Inject constructor(
 }
 
 /** ينقل مفضّلة من موضع إلى آخر (إعادة الترتيب). */
-class MoveFavoriteUseCase @Inject constructor(
-    private val repo: FavoritesRepository,
-    private val clock: Clock,
-) {
+class MoveFavoriteUseCase @Inject constructor(private val repo: FavoritesRepository, private val clock: Clock) {
     suspend operator fun invoke(from: Int, to: Int): Outcome<Unit> {
         val all = repo.allRecords()
         val visible = all.filterNot { it.deleted }.sortedBy { it.position }.toMutableList()

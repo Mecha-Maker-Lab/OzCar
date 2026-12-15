@@ -4,8 +4,8 @@ import com.google.common.truth.Truth.assertThat
 import com.ozcar.core.domain.model.InputMethod.CAR_KEYBOARD
 import com.ozcar.core.domain.model.InputMethod.PHONE_KEYBOARD
 import com.ozcar.core.domain.model.InputMethod.VOICE
-import org.junit.Test
 import kotlin.random.Random
+import org.junit.Test
 
 class PoliciesTest {
     @Test fun `input method valid sets`() {

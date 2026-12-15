@@ -93,6 +93,7 @@ class MainActivity : AppCompatActivity() {
             var splashDone by rememberSaveable { mutableStateOf(false) }
             when {
                 !splashDone -> AnimatedSplash(stringResource(R.string.splash_description)) { splashDone = true }
+
                 !s.welcomeSeen -> OzWelcomeScreen(
                     stringResource(R.string.welcome_title),
                     stringResource(R.string.welcome_subtitle),
@@ -100,6 +101,7 @@ class MainActivity : AppCompatActivity() {
                     stringResource(R.string.oz_description),
                     onDone = viewModel::welcomeDone,
                 )
+
                 else -> MainContent(state, host)
             }
         }

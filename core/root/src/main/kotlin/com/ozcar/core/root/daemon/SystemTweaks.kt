@@ -49,6 +49,5 @@ internal object SystemTweaks {
     }
 
     /** يمنح إذن الرسم فوق التطبيقات (لطبقة التصحيح على شاشة السيارة فقط). */
-    fun grantOverlay(packageName: String): Boolean =
-        Shell.run("appops", "set", packageName, "SYSTEM_ALERT_WINDOW", "allow").code == 0
+    fun grantOverlay(packageName: String): Boolean = Shell.run("appops", "set", packageName, "SYSTEM_ALERT_WINDOW", "allow").code == 0
 }

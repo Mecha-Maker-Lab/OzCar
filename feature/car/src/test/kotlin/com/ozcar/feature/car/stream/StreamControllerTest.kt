@@ -32,17 +32,38 @@ private class FakeRoot : RootGateway {
 
     override suspend fun ensureRunning() = ensure
     override suspend fun createDisplay(surface: Any, spec: DisplaySpec, imeOnDisplay: Boolean): Outcome<Int> {
-        lastSpec = spec; lastImeLocal = imeOnDisplay; log += "create"; return Outcome.Success(7)
+        lastSpec = spec
+        lastImeLocal = imeOnDisplay
+        log += "create"
+        return Outcome.Success(7)
     }
-    override suspend fun releaseDisplay(displayId: Int): Outcome<Unit> { log += "release:$displayId"; return Outcome.Success(Unit) }
-    override suspend fun launch(packageName: String, displayId: Int): Outcome<Unit> { log += "launch:$packageName@$displayId"; return launchResult }
-    override suspend fun inject(displayId: Int, command: TouchCommand): Outcome<Unit> { injected += command; return Outcome.Success(Unit) }
-    override suspend fun moveToPhone(packageName: String, displayId: Int): Outcome<Unit> { log += "toPhone:$packageName"; return Outcome.Success(Unit) }
+    override suspend fun releaseDisplay(displayId: Int): Outcome<Unit> {
+        log += "release:$displayId"
+        return Outcome.Success(Unit)
+    }
+    override suspend fun launch(packageName: String, displayId: Int): Outcome<Unit> {
+        log += "launch:$packageName@$displayId"
+        return launchResult
+    }
+    override suspend fun inject(displayId: Int, command: TouchCommand): Outcome<Unit> {
+        injected += command
+        return Outcome.Success(Unit)
+    }
+    override suspend fun moveToPhone(packageName: String, displayId: Int): Outcome<Unit> {
+        log += "toPhone:$packageName"
+        return Outcome.Success(Unit)
+    }
     override suspend fun isProcessAlive(packageName: String) = alive
-    override suspend fun pasteText(displayId: Int, text: String): Outcome<Unit> { log += "paste:$text"; return Outcome.Success(Unit) }
+    override suspend fun pasteText(displayId: Int, text: String): Outcome<Unit> {
+        log += "paste:$text"
+        return Outcome.Success(Unit)
+    }
     override suspend fun enableAndroidAutoDeveloperSettings(): Outcome<Unit> = Outcome.Success(Unit)
     override suspend fun exemptFromBatteryOptimization(packageName: String): Outcome<Unit> = Outcome.Success(Unit)
-    override suspend fun grantOverlayPermission(packageName: String): Outcome<Unit> { log += "overlay"; return Outcome.Success(Unit) }
+    override suspend fun grantOverlayPermission(packageName: String): Outcome<Unit> {
+        log += "overlay"
+        return Outcome.Success(Unit)
+    }
 }
 
 private class FakeSettings(s: AppSettings = AppSettings()) : SettingsRepository {

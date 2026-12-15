@@ -26,11 +26,7 @@ import kotlinx.coroutines.launch
  * شريط التنقل: رجوع (يُحقن في التطبيق)، الرئيسية (شبكة المفضلة)، الأخيرة، والميكروفون إن كان الإدخال الصوتي مفعّلًا.
  * عند التجمد أو الانقطاع تظهر رسالة مع زر "إعادة التشغيل".
  */
-class StreamScreen(
-    carContext: CarContext,
-    private val deps: CarDependencies,
-    private val controller: StreamController,
-) : Screen(carContext) {
+class StreamScreen(carContext: CarContext, private val deps: CarDependencies, private val controller: StreamController) : Screen(carContext) {
     private var state = StreamState()
     private var voiceEnabled = false
     private val voice = VoiceInput(carContext, deps.settings, lifecycleScope) { text -> controller.pasteText(text) }
@@ -56,9 +52,11 @@ class StreamScreen(
             strip.addAction(carContext.iconAction(DsR.drawable.ic_arrow_back, R.string.car_back) { controller.nav(NavKey.BACK) })
         }
         strip.addAction(carContext.iconAction(DsR.drawable.ic_home, R.string.car_home) { screenManager.popToRoot() })
-        strip.addAction(carContext.iconAction(DsR.drawable.ic_view_carousel, R.string.car_recents) {
-            screenManager.push(RecentsScreen(carContext, deps, controller))
-        })
+        strip.addAction(
+            carContext.iconAction(DsR.drawable.ic_view_carousel, R.string.car_recents) {
+                screenManager.push(RecentsScreen(carContext, deps, controller))
+            },
+        )
         if (voiceEnabled && !needsRestart) {
             strip.addAction(carContext.iconAction(DsR.drawable.ic_mic, R.string.car_voice) { startVoice() })
         }

@@ -41,7 +41,10 @@ fun ParentalGateDialog(onPassed: () -> Unit, onDismiss: () -> Unit) {
                 Spacer(Modifier.size(Spacing.sm))
                 OutlinedTextField(
                     value = answer,
-                    onValueChange = { answer = it.filter(Char::isDigit).take(3); wrong = false },
+                    onValueChange = {
+                        answer = it.filter(Char::isDigit).take(3)
+                        wrong = false
+                    },
                     label = { Text(stringResource(R.string.gate_answer)) },
                     isError = wrong,
                     supportingText = { if (wrong) Text(stringResource(R.string.gate_wrong), color = Oz.colors.error) },

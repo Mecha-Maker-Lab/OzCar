@@ -3,12 +3,12 @@ package com.ozcar.core.data.sync
 import com.ozcar.core.domain.model.FavoriteApp
 import com.ozcar.core.domain.sync.SyncDocument
 import com.ozcar.core.domain.sync.SyncedSettings
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 /**
  * ترميز ملف المزامنة: JSON مضغوط بـ gzip. الحقول المجهولة (من صيغة أحدث متوافقة) تُتجاهل،
@@ -17,7 +17,10 @@ import java.util.zip.GZIPOutputStream
 object SyncCodec {
     const val PREFIX = "ozcar_sync_"
     const val SUFFIX = ".json.gz"
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
 
     fun fileName(timeUtc: Long) = "$PREFIX${timeUtc.toString().padStart(TIME_DIGITS, '0')}$SUFFIX"
 
@@ -38,7 +41,13 @@ object SyncCodec {
         return SyncDocument(
             formatVersion = dto.formatVersion,
             favorites = dto.favorites.map { FavoriteApp(it.id, it.packageName, it.position, it.updatedAt, it.deleted) },
-            settings = SyncedSettings(dto.settings.language, dto.settings.themeMode, dto.settings.darkStyle, dto.settings.inputMethods.toSet(), dto.settings.updatedAt),
+            settings = SyncedSettings(
+                dto.settings.language,
+                dto.settings.themeMode,
+                dto.settings.darkStyle,
+                dto.settings.inputMethods.toSet(),
+                dto.settings.updatedAt,
+            ),
         )
     }
 

@@ -4,9 +4,9 @@ import com.ozcar.core.data.settings.enumOrNull
 import com.ozcar.core.domain.model.AppLanguage
 import com.ozcar.core.domain.model.DarkStyle
 import com.ozcar.core.domain.model.InputMethod
+import com.ozcar.core.domain.model.SyncErrorKind
 import com.ozcar.core.domain.model.ThemeMode
 import com.ozcar.core.domain.policy.InputMethodRules
-import com.ozcar.core.domain.model.SyncErrorKind
 import com.ozcar.core.domain.repository.AppStateRepository
 import com.ozcar.core.domain.repository.FavoritesRepository
 import com.ozcar.core.domain.repository.SettingsRepository
@@ -18,11 +18,11 @@ import com.ozcar.core.domain.sync.SyncDocument
 import com.ozcar.core.domain.sync.SyncMerger
 import com.ozcar.core.domain.sync.SyncedSettings
 import com.ozcar.core.domain.time.Clock
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * المزامنة مع Drive: تنزيل أحدث نسخة ← دمج (آخر كتابة تفوز) ← حفظ محلي ← رفع نسخة جديدة،

@@ -50,8 +50,10 @@ fun OzWelcomeScreen(title: String, subtitle: String, skipLabel: String, robotDes
     }
     val reduced = Oz.reducedMotion
     val wave by rememberInfiniteTransition(label = "wave").animateFloat(
-        0f, if (reduced) 0f else 14f,
-        infiniteRepeatable(tween(Motion.LONG, easing = LinearEasing), RepeatMode.Reverse), label = "waveArm",
+        0f,
+        if (reduced) 0f else 14f,
+        infiniteRepeatable(tween(Motion.LONG, easing = LinearEasing), RepeatMode.Reverse),
+        label = "waveArm",
     )
     PatternBackground(
         Modifier.fillMaxSize().background(c.background)
@@ -64,7 +66,15 @@ fun OzWelcomeScreen(title: String, subtitle: String, skipLabel: String, robotDes
         ) {
             OzRobot(OzMood.WAVING, Modifier.size(width = 200.dp, height = 240.dp), description = robotDescription, wave = wave)
             Spacer(Modifier.height(Spacing.lg))
-            Text(title, style = MaterialTheme.typography.headlineMedium, color = c.ink, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
+            Text(
+                title,
+                style = MaterialTheme.typography.headlineMedium,
+                color = c.ink,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.semantics {
+                    heading()
+                },
+            )
             Spacer(Modifier.height(Spacing.sm))
             Text(subtitle, style = MaterialTheme.typography.bodyLarge, color = c.inkMuted, textAlign = TextAlign.Center)
             Spacer(Modifier.height(Spacing.xl))

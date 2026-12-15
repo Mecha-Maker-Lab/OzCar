@@ -6,10 +6,6 @@ import com.ozcar.core.domain.di.IoDispatcher
 import com.ozcar.core.domain.model.CrashRecord
 import com.ozcar.core.domain.repository.CrashLogRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
@@ -17,6 +13,10 @@ import java.util.ArrayDeque
 import javax.inject.Inject
 import javax.inject.Named
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 /**
  * سجل الأعطال المحلي: بيانات تقنية فقط (التتبع، الإصدار، الجهاز، API، آخر الشاشات).

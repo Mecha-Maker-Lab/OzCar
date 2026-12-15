@@ -10,13 +10,13 @@ import com.ozcar.core.domain.repository.RootGateway
 import com.ozcar.core.domain.repository.SettingsRepository
 import com.ozcar.core.domain.time.Clock
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** حالة الغلاف العام: الإعدادات، الوضع الآمن، وهل تظهر الإعلانات. */
 data class MainUiState(val settings: AppSettings, val safeMode: Boolean, val showAds: Boolean)

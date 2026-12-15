@@ -38,8 +38,7 @@ object TimeFormat {
     }
 
     /** الساعة فقط (لنهاية المكافأة)، بأرقام لاتينية. */
-    fun timeOfDay(time: Long, language: String): String =
-        DateFormat.getTimeInstance(DateFormat.SHORT, ULocale("$language@numbers=latn")).format(Date(time))
+    fun timeOfDay(time: Long, language: String): String = DateFormat.getTimeInstance(DateFormat.SHORT, ULocale("$language@numbers=latn")).format(Date(time))
 
     /** رقم بأرقام لاتينية دائمًا. */
     fun number(value: Int): String = String.format(Locale.ROOT, "%d", value)

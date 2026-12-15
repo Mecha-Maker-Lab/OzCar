@@ -18,6 +18,8 @@ import com.ozcar.core.domain.touch.NavKey
 import com.ozcar.core.domain.touch.TouchCommand
 import com.ozcar.core.root.IOzRootService
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,8 +30,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * تنفيذ [RootGateway]: يشغّل عملية الجذر عند الحاجة ويمرر الأوامر إليها عبر Binder.
@@ -74,18 +74,17 @@ class RootClient @Inject constructor(
     }
 
     /** ينفّذ استدعاءً على الخدمة، ويحوّل انقطاع العملية أو أي خطأ إلى نتيجة فاشلة. */
-    private suspend fun <T> withService(onError: AppError = AppError.RootDaemonLost, block: (IOzRootService) -> T): Outcome<T> =
-        withContext(io) {
-            val service = RootConnection.service.value ?: return@withContext Outcome.Failure(AppError.RootDaemonLost)
-            try {
-                Outcome.Success(block(service))
-            } catch (e: android.os.RemoteException) {
-                RootConnection.clear()
-                Outcome.Failure(onError)
-            } catch (e: SecurityException) {
-                Outcome.Failure(onError)
-            }
+    private suspend fun <T> withService(onError: AppError = AppError.RootDaemonLost, block: (IOzRootService) -> T): Outcome<T> = withContext(io) {
+        val service = RootConnection.service.value ?: return@withContext Outcome.Failure(AppError.RootDaemonLost)
+        try {
+            Outcome.Success(block(service))
+        } catch (e: android.os.RemoteException) {
+            RootConnection.clear()
+            Outcome.Failure(onError)
+        } catch (e: SecurityException) {
+            Outcome.Failure(onError)
         }
+    }
 
     override suspend fun createDisplay(surface: Any, spec: DisplaySpec, imeOnDisplay: Boolean): Outcome<Int> {
         val s = surface as? Surface ?: return Outcome.Failure(AppError.DisplayFailed)
@@ -131,8 +130,7 @@ class RootClient @Inject constructor(
         }.getOrElse { Outcome.Failure(AppError.LaunchFailed(packageName)) }
     }
 
-    override suspend fun isProcessAlive(packageName: String): Boolean =
-        (withService { it.isProcessAlive(packageName) } as? Outcome.Success)?.value ?: false
+    override suspend fun isProcessAlive(packageName: String): Boolean = (withService { it.isProcessAlive(packageName) } as? Outcome.Success)?.value ?: false
 
     /** نضع النص في الحافظة ثم نحقن مفتاح اللصق في الحقل المركّز (يدعم العربية بخلاف أمر input text). */
     override suspend fun pasteText(displayId: Int, text: String): Outcome<Unit> {

@@ -76,15 +76,25 @@ fun AnimatedSplash(description: String, onFinished: () -> Unit) {
             val top = labChimneyTop(labOrigin, labW)
             repeat(SMOKE_PUFFS) { i ->
                 val p = (smoke.value * SMOKE_PUFFS - i).coerceIn(0f, 1f)
-                if (p > 0f) drawCircle(c.inkMuted.copy(alpha = 0.3f * (1f - p * 0.6f)), labW * (0.05f + p * 0.05f), top + Offset(p * labW * 0.15f, -p * labW * (0.3f + i * 0.12f)))
+                if (p >
+                    0f
+                ) {
+                    drawCircle(
+                        c.inkMuted.copy(alpha = 0.3f * (1f - p * 0.6f)),
+                        labW * (0.05f + p * 0.05f),
+                        top + Offset(p * labW * 0.15f, -p * labW * (0.3f + i * 0.12f)),
+                    )
+                }
             }
             // Oz يشير، والرمز فوق المختبر
             val ozH = unit * 0.42f
-            val ozW = ozH * OzFrame.WIDTH / OzFrame.HEIGHT
             val ozTopLeft = Offset(size.width * 0.5f + labW * 0.1f, size.height * 0.72f - ozH)
             val k = ozH / OzFrame.HEIGHT
             if (lab.value >= 1f || reduced) {
-                withTransform({ translate(ozTopLeft.x, ozTopLeft.y); scale(k, k, Offset.Zero) }) { drawOz(OzMood.POINTING, c) }
+                withTransform({
+                    translate(ozTopLeft.x, ozTopLeft.y)
+                    scale(k, k, Offset.Zero)
+                }) { drawOz(OzMood.POINTING, c) }
             }
             val symbolSize = unit * 0.3f
             val symbolTopLeft = Offset(size.width * 0.5f - symbolSize * 0.5f, size.height * 0.08f)

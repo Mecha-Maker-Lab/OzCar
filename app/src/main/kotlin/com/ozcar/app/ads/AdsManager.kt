@@ -14,6 +14,10 @@ import com.google.android.ump.UserMessagingPlatform
 import com.ozcar.app.BuildConfig
 import com.ozcar.core.domain.di.IoDispatcher
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.util.concurrent.atomic.AtomicBoolean
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.coroutines.resume
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -21,10 +25,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
-import java.util.concurrent.atomic.AtomicBoolean
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.coroutines.resume
 
 /**
  * الإعلانات (على شاشات الهاتف فقط، لا على شاشة السيارة أبدًا):
@@ -32,10 +32,7 @@ import kotlin.coroutines.resume
  * قبل تهيئة الحزمة. لا يوجد طلب إعلان قبل ذلك.
  */
 @Singleton
-class AdsManager @Inject constructor(
-    @ApplicationContext private val context: Context,
-    @IoDispatcher private val io: CoroutineDispatcher,
-) {
+class AdsManager @Inject constructor(@ApplicationContext private val context: Context, @IoDispatcher private val io: CoroutineDispatcher) {
     private val scope = CoroutineScope(SupervisorJob() + io)
     private val started = AtomicBoolean(false)
     private val _ready = MutableStateFlow(false)

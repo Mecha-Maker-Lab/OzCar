@@ -1,16 +1,16 @@
 package com.ozcar.designsystem
 
+import androidx.compose.ui.graphics.Color
 import com.google.common.truth.Truth.assertWithMessage
 import com.ozcar.designsystem.theme.LightOzColors
 import com.ozcar.designsystem.theme.OzColors
 import com.ozcar.designsystem.theme.PureBlackOzColors
 import com.ozcar.designsystem.theme.SoftBlackOzColors
-import org.junit.Test
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
-import androidx.compose.ui.graphics.Color
+import org.junit.Test
 
 /**
  * كل زوج نص/خلفية مستخدم يحقق WCAG AA (4.5:1 للنص، 3:1 للحدود والأيقونات)،
@@ -22,7 +22,8 @@ class ContrastTest {
     private fun lin(c: Float) = if (c <= 0.03928f) c / 12.92 else ((c + 0.055) / 1.055).pow(2.4)
     private fun lum(c: Color) = 0.2126 * lin(c.red) + 0.7152 * lin(c.green) + 0.0722 * lin(c.blue)
     private fun ratio(a: Color, b: Color): Double {
-        val l1 = lum(a); val l2 = lum(b)
+        val l1 = lum(a)
+        val l2 = lum(b)
         return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
     }
 
@@ -53,13 +54,16 @@ class ContrastTest {
 
     // محاكاة عمى الأخضر (Deuteranopia) بمصفوفة Machado 2009
     private fun deutan(c: Color): Triple<Double, Double, Double> {
-        val r = c.red.toDouble(); val g = c.green.toDouble(); val b = c.blue.toDouble()
+        val r = c.red.toDouble()
+        val g = c.green.toDouble()
+        val b = c.blue.toDouble()
         return Triple(0.367 * r + 0.861 * g - 0.228 * b, 0.280 * r + 0.673 * g + 0.047 * b, -0.012 * r + 0.043 * g + 0.969 * b)
     }
 
     @Test fun `success and error stay distinguishable for color blind users`() {
         themes.forEach { (name, c) ->
-            val s = deutan(c.success); val e = deutan(c.error)
+            val s = deutan(c.success)
+            val e = deutan(c.error)
             val distance = abs(s.first - e.first) + abs(s.second - e.second) + abs(s.third - e.third)
             assertWithMessage("$name success vs error").that(distance).isAtLeast(0.15)
         }

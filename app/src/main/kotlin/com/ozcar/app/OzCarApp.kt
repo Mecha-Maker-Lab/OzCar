@@ -10,7 +10,9 @@ import javax.inject.Inject
 
 /** نقطة بداية التطبيق: معالج الأعطال، القياس الاختياري، وWorkManager عبر Hilt. */
 @HiltAndroidApp
-class OzCarApp : Application(), Configuration.Provider {
+class OzCarApp :
+    Application(),
+    Configuration.Provider {
     @Inject lateinit var workerFactory: HiltWorkerFactory
 
     @Inject lateinit var crashGuard: CrashGuard

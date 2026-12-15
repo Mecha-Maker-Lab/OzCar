@@ -24,11 +24,7 @@ import kotlinx.coroutines.CompletableDeferred
  * تنفيذ إجراءات الإعدادات التي تحتاج Activity. يجب إنشاؤه في onCreate
  * لأن مسجّلات النتائج تُسجَّل قبل أن يبدأ النشاط.
  */
-class ActivitySettingsHost(
-    private val activity: ComponentActivity,
-    private val ads: AdsManager,
-    private val driveAuth: DriveAuth,
-) : SettingsHost {
+class ActivitySettingsHost(private val activity: ComponentActivity, private val ads: AdsManager, private val driveAuth: DriveAuth) : SettingsHost {
     private var micResult: CompletableDeferred<Boolean>? = null
     private var consentResult: CompletableDeferred<ActivityResult>? = null
 
@@ -44,11 +40,13 @@ class ActivitySettingsHost(
     // ربط Drive: رمز مباشر إن سبق الموافقة، وإلا نعرض شاشة الموافقة من Google
     override suspend fun connectDrive(): Boolean = when (val step = driveAuth.authorize()) {
         is DriveAuth.Step.Token -> true
+
         is DriveAuth.Step.NeedsConsent -> {
             val deferred = CompletableDeferred<ActivityResult>().also { consentResult = it }
             consentLauncher.launch(IntentSenderRequest.Builder(step.intent.intentSender).build())
             driveAuth.tokenFromConsent(deferred.await().data) != null
         }
+
         DriveAuth.Step.Failed -> false
     }
 

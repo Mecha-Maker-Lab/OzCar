@@ -64,11 +64,13 @@ private fun DrawScope.drawTiles(c: OzColors, ox: Float, oy: Float, s: Float, acc
     val gap = s * 0.06f
     val startX = ox + s * 0.5f - tile - gap / 2
     val startY = oy + s * 0.42f - tile - gap / 2
-    for (row in 0..1) for (col in 0..1) {
-        val tl = Offset(startX + col * (tile + gap), startY + row * (tile + gap))
-        val fill = if (row == 0 && col == 0) accent else c.surface
-        drawRoundRect(fill, tl, Size(tile, tile), CornerRadius(s * 0.03f))
-        drawRoundRect(c.ink, tl, Size(tile, tile), CornerRadius(s * 0.03f), style = Stroke(s * 0.035f))
+    for (row in 0..1) {
+        for (col in 0..1) {
+            val tl = Offset(startX + col * (tile + gap), startY + row * (tile + gap))
+            val fill = if (row == 0 && col == 0) accent else c.surface
+            drawRoundRect(fill, tl, Size(tile, tile), CornerRadius(s * 0.03f))
+            drawRoundRect(c.ink, tl, Size(tile, tile), CornerRadius(s * 0.03f), style = Stroke(s * 0.035f))
+        }
     }
 }
 

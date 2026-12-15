@@ -11,12 +11,7 @@ import kotlin.math.abs
  *
  * الكائن غير آمن للخيوط المتعددة: يُستدعى دائمًا من خيط واحد (خيط السيارة الرئيسي).
  */
-class TouchTranslator(
-    private val surfaceWidth: Int,
-    private val surfaceHeight: Int,
-    private val displayWidth: Int,
-    private val displayHeight: Int,
-) {
+class TouchTranslator(private val surfaceWidth: Int, private val surfaceHeight: Int, private val displayWidth: Int, private val displayHeight: Int) {
     private val scaleX = displayWidth.toFloat() / surfaceWidth
     private val scaleY = displayHeight.toFloat() / surfaceHeight
 

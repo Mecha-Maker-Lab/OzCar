@@ -7,14 +7,14 @@ import com.ozcar.core.domain.policy.SafeModePolicy
 import com.ozcar.core.domain.repository.AppStateRepository
 import com.ozcar.core.domain.repository.CrashLogRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * حارس الأعطال: يسجّل أي عطل محليًا (بيانات تقنية فقط) ثم يمرره لمعالج النظام/Crashlytics،

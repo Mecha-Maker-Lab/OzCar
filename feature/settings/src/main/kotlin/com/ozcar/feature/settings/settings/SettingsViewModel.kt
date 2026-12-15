@@ -20,6 +20,7 @@ import com.ozcar.core.domain.result.Outcome
 import com.ozcar.core.domain.time.Clock
 import com.ozcar.core.domain.usecase.UpdateSyncedSettingsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -27,7 +28,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** نتيجة إجراء لمرة واحدة يُعرض أسفل زره. */
 enum class ActionResult { NONE, RUNNING, DONE, FAILED }
@@ -103,28 +103,40 @@ class SettingsViewModel @Inject constructor(
     private suspend fun handle(event: SettingsEvent) {
         when (event) {
             is SettingsEvent.Language -> synced(updateSettings.language(event.value))
+
             is SettingsEvent.Theme -> synced(updateSettings.theme(event.value))
+
             is SettingsEvent.Dark -> synced(updateSettings.darkStyle(event.value))
+
             is SettingsEvent.ToggleInput -> synced(updateSettings.toggleInput(event.method))
+
             is SettingsEvent.DebugOverlay -> {
                 // طبقة التصحيح تحتاج إذن الرسم فوق التطبيقات، نمنحه عبر root
                 if (event.enabled) root.grantOverlayPermission(event.packageName)
                 settingsRepo.update { it.copy(debugOverlay = event.enabled) }
             }
+
             SettingsEvent.GrantRoot -> root.ensureRunning()
+
             SettingsEvent.EnableAndroidAutoDev -> runAction({ copy(aaDev = it) }) { root.enableAndroidAutoDeveloperSettings() }
+
             is SettingsEvent.ExemptBattery -> runAction({ copy(battery = it) }) { root.exemptFromBatteryOptimization(event.packageName) }
+
             is SettingsEvent.SyncEnabled -> {
                 settingsRepo.update { it.copy(syncEnabled = event.enabled) }
                 if (event.enabled) syncNow() else appStateRepo.update { it.copy(syncError = null) }
             }
+
             SettingsEvent.SyncNow -> syncNow()
+
             SettingsEvent.RewardEarned -> {
                 val until = clock.nowUtcMillis() + AdPolicy.REWARD_AD_FREE_MS
                 appStateRepo.update { it.copy(adFreeUntil = until) }
                 transient.update { it.copy(rewardUnavailable = false) }
             }
+
             SettingsEvent.RewardUnavailable -> transient.update { it.copy(rewardUnavailable = true) }
+
             is SettingsEvent.ClearData -> clearData(event.includeDrive)
         }
     }

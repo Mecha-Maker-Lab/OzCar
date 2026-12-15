@@ -120,7 +120,12 @@ fun FavoritesScreen(
         if (e.type != KeyEventType.KeyDown || !e.isCtrlPressed) return@onPreviewKeyEvent false
         when (e.key) {
             Key.N -> onAdd().let { true }
-            Key.Slash -> { showShortcuts = true; true }
+
+            Key.Slash -> {
+                showShortcuts = true
+                true
+            }
+
             else -> false
         }
     }
@@ -144,6 +149,7 @@ fun FavoritesScreen(
         PatternBackground(Modifier.fillMaxSize().padding(padding)) {
             when (state) {
                 FavoritesUiState.Loading -> LoadingState(stringResource(R.string.home_loading))
+
                 FavoritesUiState.Error -> OzStateView(
                     OzMood.CONFUSED,
                     stringResource(R.string.home_error_title),
@@ -152,6 +158,7 @@ fun FavoritesScreen(
                     actionIcon = DsR.drawable.ic_refresh,
                     onAction = { onEvent(FavoritesEvent.Retry) },
                 )
+
                 is FavoritesUiState.Ready -> if (state.items.isEmpty()) {
                     Column(Modifier.fillMaxSize()) {
                         RootCard(state.rootState, onOpenSettings)
@@ -179,7 +186,10 @@ fun FavoritesScreen(
             title = { Text(stringResource(R.string.home_remove_title)) },
             text = { Text(stringResource(R.string.home_remove_message, pending.label ?: pending.packageName)) },
             confirmButton = {
-                TextButton(onClick = { onEvent(FavoritesEvent.Remove(pending.id)); confirmRemove = null }) {
+                TextButton(onClick = {
+                    onEvent(FavoritesEvent.Remove(pending.id))
+                    confirmRemove = null
+                }) {
                     Text(stringResource(R.string.home_remove), color = c.error)
                 }
             },
@@ -232,7 +242,7 @@ private fun FavoritesList(
                     color = Oz.colors.inkMuted,
                 )
             }
-            itemsIndexed(state.items, key = { _, it -> it.id }) { index, item ->
+            itemsIndexed(state.items, key = { _, fav -> fav.id }) { index, item ->
                 FavoriteRow(item, index, state.items.size, iconLoader, onEvent, onAskRemove, Modifier.animateItem())
             }
             item {
@@ -278,9 +288,26 @@ private fun FavoriteRow(
                 }
                 .semantics {
                     customActions = listOfNotNull(
-                        if (index > 0) CustomAccessibilityAction(up) { onEvent(FavoritesEvent.Move(index, index - 1)); true } else null,
-                        if (index < count - 1) CustomAccessibilityAction(down) { onEvent(FavoritesEvent.Move(index, index + 1)); true } else null,
-                        CustomAccessibilityAction(removeLabel) { onAskRemove(item.id); true },
+                        if (index > 0) {
+                            CustomAccessibilityAction(up) {
+                                onEvent(FavoritesEvent.Move(index, index - 1))
+                                true
+                            }
+                        } else {
+                            null
+                        },
+                        if (index < count - 1) {
+                            CustomAccessibilityAction(down) {
+                                onEvent(FavoritesEvent.Move(index, index + 1))
+                                true
+                            }
+                        } else {
+                            null
+                        },
+                        CustomAccessibilityAction(removeLabel) {
+                            onAskRemove(item.id)
+                            true
+                        },
                     )
                 },
             contentPadding = PaddingValues(start = Spacing.md, end = Spacing.xs, top = Spacing.md, bottom = Spacing.sm),
@@ -310,9 +337,22 @@ private fun FavoriteRow(
             }
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-            if (index > 0) DropdownMenuItem(text = { Text(up) }, onClick = { menu = false; onEvent(FavoritesEvent.Move(index, index - 1)) })
-            if (index < count - 1) DropdownMenuItem(text = { Text(down) }, onClick = { menu = false; onEvent(FavoritesEvent.Move(index, index + 1)) })
-            DropdownMenuItem(text = { Text(removeLabel, color = c.error) }, onClick = { menu = false; onAskRemove(item.id) })
+            if (index > 0) {
+                DropdownMenuItem(text = { Text(up) }, onClick = {
+                    menu = false
+                    onEvent(FavoritesEvent.Move(index, index - 1))
+                })
+            }
+            if (index < count - 1) {
+                DropdownMenuItem(text = { Text(down) }, onClick = {
+                    menu = false
+                    onEvent(FavoritesEvent.Move(index, index + 1))
+                })
+            }
+            DropdownMenuItem(text = { Text(removeLabel, color = c.error) }, onClick = {
+                menu = false
+                onAskRemove(item.id)
+            })
         }
     }
 }

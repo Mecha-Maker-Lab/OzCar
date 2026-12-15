@@ -5,19 +5,10 @@ package com.ozcar.core.domain.model
  * [id] معرّف UUID ثابت للمزامنة، و[updatedAt] بالتوقيت العالمي UTC (ملي ثانية)،
  * و[deleted] علامة حذف ناعم (tombstone) تبقى حتى تراها كل الأجهزة.
  */
-data class FavoriteApp(
-    val id: String,
-    val packageName: String,
-    val position: Int,
-    val updatedAt: Long,
-    val deleted: Boolean = false,
-)
+data class FavoriteApp(val id: String, val packageName: String, val position: Int, val updatedAt: Long, val deleted: Boolean = false)
 
 /** تطبيق مثبّت على الهاتف ويمكن تشغيله. */
-data class InstalledApp(
-    val packageName: String,
-    val label: String,
-)
+data class InstalledApp(val packageName: String, val label: String)
 
 /** لغة الواجهة؛ تتبع لغة الهاتف افتراضيًا (SYSTEM)، ويمكن فرض العربية أو الإنجليزية. */
 enum class AppLanguage(val tag: String) { SYSTEM(""), ARABIC("ar"), ENGLISH("en") }
@@ -78,11 +69,4 @@ data class AppState(
 enum class SyncErrorKind { OFFLINE, AUTH_REVOKED, STORAGE_FULL, UPDATE_REQUIRED, OTHER }
 
 /** سجل عطل محلي: بيانات تقنية فقط، ولا أي نص كتبه المستخدم. */
-data class CrashRecord(
-    val timeUtc: Long,
-    val appVersion: String,
-    val device: String,
-    val apiLevel: Int,
-    val lastScreens: List<String>,
-    val stackTrace: String,
-)
+data class CrashRecord(val timeUtc: Long, val appVersion: String, val device: String, val apiLevel: Int, val lastScreens: List<String>, val stackTrace: String)

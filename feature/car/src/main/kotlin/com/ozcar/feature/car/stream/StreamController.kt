@@ -115,6 +115,7 @@ class StreamController(
             val displayId = existing ?: createDisplay(s, surfaceSpec) ?: return@launch
             when (val r = root.launch(packageName, displayId)) {
                 is Outcome.Failure -> fail(r.error)
+
                 is Outcome.Success -> {
                     _state.update { it.copy(phase = StreamPhase.RUNNING) }
                     startWatchdog()
@@ -130,6 +131,7 @@ class StreamController(
         val imeLocal = InputMethod.CAR_KEYBOARD in settings.settings.first().inputMethods
         return when (val r = root.createDisplay(surface, spec, imeLocal)) {
             is Outcome.Failure -> fail(r.error)
+
             is Outcome.Success -> {
                 translator = TouchTranslator(surfaceSpec.width, surfaceSpec.height, spec.width, spec.height)
                 if (settings.settings.first().debugOverlay) root.grantOverlayPermission(selfPackage)
@@ -151,8 +153,7 @@ class StreamController(
             while (isActive) {
                 delay(watchdogIntervalMs)
                 val s = _state.value
-                val pkg = s.packageName ?: break
-                if (s.phase != StreamPhase.RUNNING) break
+                val pkg = s.packageName.takeIf { s.phase == StreamPhase.RUNNING } ?: break
                 val health = StreamWatchdog.evaluate(
                     surfaceAvailable = surface != null,
                     displayAlive = s.displayId != null,

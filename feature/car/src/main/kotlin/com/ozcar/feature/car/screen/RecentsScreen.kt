@@ -16,11 +16,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** التطبيقات التي فُتحت في هذه الرحلة؛ اختيار أحدها ينقله إلى الشاشة الافتراضية. */
-class RecentsScreen(
-    carContext: CarContext,
-    private val deps: CarDependencies,
-    private val controller: StreamController,
-) : Screen(carContext) {
+class RecentsScreen(carContext: CarContext, private val deps: CarDependencies, private val controller: StreamController) : Screen(carContext) {
     private var labels: Map<String, String> = emptyMap()
 
     init {
@@ -46,5 +42,4 @@ class RecentsScreen(
             .setSingleList(items.build())
             .build()
     }
-
 }

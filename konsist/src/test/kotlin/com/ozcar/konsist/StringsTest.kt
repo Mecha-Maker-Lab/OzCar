@@ -1,9 +1,9 @@
 package com.ozcar.konsist
 
 import com.google.common.truth.Truth.assertWithMessage
-import org.junit.Test
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
+import org.junit.Test
 
 /**
  * اختبار النصوص: كل مفتاح موجود بالعربية والإنجليزية، نفس العناصر النائبة (%1$s…)،
@@ -18,7 +18,12 @@ class StringsTest {
     private fun parse(f: File): Res {
         if (!f.exists()) return Res(emptyMap(), emptyMap())
         val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(f)
-        val strings = doc.getElementsByTagName("string").let { nl -> (0 until nl.length).associate { nl.item(it).attributes.getNamedItem("name").nodeValue to nl.item(it).textContent } }
+        val strings = doc.getElementsByTagName("string").let { nl ->
+            (0 until nl.length).associate {
+                nl.item(it).attributes.getNamedItem("name").nodeValue to
+                    nl.item(it).textContent
+            }
+        }
         val plurals = doc.getElementsByTagName("plurals").let { nl ->
             (0 until nl.length).associate { i ->
                 val p = nl.item(i)
@@ -35,7 +40,8 @@ class StringsTest {
         assertWithMessage("modules").that(modules).isNotEmpty()
         modules.forEach { en ->
             val ar = File(en.parentFile.parentFile, "values-ar/strings.xml")
-            val e = parse(en); val a = parse(ar)
+            val e = parse(en)
+            val a = parse(ar)
             assertWithMessage("${en.path} keys").that(a.strings.keys).containsExactlyElementsIn(e.strings.keys)
             assertWithMessage("${en.path} plurals").that(a.plurals.keys).containsExactlyElementsIn(e.plurals.keys)
             e.strings.forEach { (k, v) ->

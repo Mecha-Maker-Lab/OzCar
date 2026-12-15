@@ -8,23 +8,13 @@ import com.ozcar.core.domain.model.FavoriteApp
  * [formatVersion] يسمح بتطوير الصيغة: الإصدارات الأحدث تبقى متوافقة مع القديمة،
  * والإصدار القديم من التطبيق الذي يقابل صيغة أحدث يطلب التحديث بدل إفساد البيانات.
  */
-data class SyncDocument(
-    val formatVersion: Int,
-    val favorites: List<FavoriteApp>,
-    val settings: SyncedSettings,
-)
+data class SyncDocument(val formatVersion: Int, val favorites: List<FavoriteApp>, val settings: SyncedSettings)
 
 /**
  * الإعدادات التي تُزامن (لا تشمل حالة الجلسة أو الشراء أو ما يخص الجهاز).
  * تُعامل كسجل واحد بتاريخ تعديل واحد [updatedAt].
  */
-data class SyncedSettings(
-    val language: String,
-    val themeMode: String,
-    val darkStyle: String,
-    val inputMethods: Set<String>,
-    val updatedAt: Long,
-) {
+data class SyncedSettings(val language: String, val themeMode: String, val darkStyle: String, val inputMethods: Set<String>, val updatedAt: Long) {
     companion object {
         fun from(s: AppSettings) = SyncedSettings(
             language = s.language.name,

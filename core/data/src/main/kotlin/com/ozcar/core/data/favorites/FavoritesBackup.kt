@@ -3,18 +3,15 @@ package com.ozcar.core.data.favorites
 import android.content.Context
 import com.ozcar.core.domain.di.IoDispatcher
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
 import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
 
 /** نسخة احتياطية محلية من المفضلة لاستعادتها عند تلف ملف DataStore. */
 @Singleton
-class FavoritesBackup @Inject constructor(
-    @ApplicationContext context: Context,
-    @IoDispatcher private val io: CoroutineDispatcher,
-) {
+class FavoritesBackup @Inject constructor(@ApplicationContext context: Context, @IoDispatcher private val io: CoroutineDispatcher) {
     private val file = File(context.filesDir, "favorites_backup.json")
 
     suspend fun save(json: String) = withContext(io) {

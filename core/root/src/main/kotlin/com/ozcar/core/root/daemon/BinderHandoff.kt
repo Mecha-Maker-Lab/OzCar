@@ -27,7 +27,10 @@ internal object BinderHandoff {
         val token = Binder()
         val getExternal = am.javaClass.getMethod(
             "getContentProviderExternal",
-            String::class.java, Int::class.javaPrimitiveType, IBinder::class.java, String::class.java,
+            String::class.java,
+            Int::class.javaPrimitiveType,
+            IBinder::class.java,
+            String::class.java,
         )
         val holder = getExternal.invoke(am, authority, userId, token, "ozcar") ?: return null
         val provider = holder.javaClass.getField("provider").get(holder) ?: return null
@@ -46,7 +49,9 @@ internal object BinderHandoff {
         val args: Array<Any?> = when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
                 arrayOf(AttributionSource.Builder(Process.myUid()).setPackageName(shell).build(), authority, METHOD_ATTACH, null, extras)
+
             method.parameterCount == PARAMS_ANDROID_11 -> arrayOf(shell, null, authority, METHOD_ATTACH, null, extras)
+
             else -> arrayOf(shell, authority, METHOD_ATTACH, null, extras)
         }
         return method.invoke(provider, *args) as? Bundle

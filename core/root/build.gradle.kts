@@ -15,3 +15,6 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.core.ktx)
 }
+
+// هذه الوحدة تعمل داخل الخادم الخفي بصلاحية root فقط؛ تُختبر يدويًا على جهاز حقيقي (انظر README)
+tasks.withType<Test>().configureEach { failOnNoDiscoveredTests = false }

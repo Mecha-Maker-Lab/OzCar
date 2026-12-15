@@ -10,10 +10,10 @@ import com.google.android.gms.common.api.Scope
 import com.google.android.gms.tasks.Task
 import com.ozcar.core.data.sync.AccessTokenProvider
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.suspendCancellableCoroutine
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.resume
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 /**
  * صلاحية Drive بأضيق نطاق ممكن (drive.appdata): مجلد مخفي خاص بالتطبيق فقط،

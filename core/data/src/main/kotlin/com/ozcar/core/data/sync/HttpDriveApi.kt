@@ -1,25 +1,22 @@
 package com.ozcar.core.data.sync
 
 import com.ozcar.core.domain.di.IoDispatcher
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 import java.util.UUID
 import javax.inject.Inject
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 /**
  * Drive REST v3 مباشرة عبر HttpURLConnection (بلا مكتبة عميل ثقيلة).
  * كل الملفات داخل appDataFolder: مخفية عن المستخدم ولا يراها أي تطبيق آخر.
  */
-class HttpDriveApi @Inject constructor(
-    private val tokens: AccessTokenProvider,
-    @IoDispatcher private val io: CoroutineDispatcher,
-) : DriveApi {
+class HttpDriveApi @Inject constructor(private val tokens: AccessTokenProvider, @IoDispatcher private val io: CoroutineDispatcher) : DriveApi {
 
     override suspend fun list(): List<RemoteFile> = withContext(io) {
         val q = URLEncoder.encode("name contains '${SyncCodec.PREFIX}' and trashed = false", "UTF-8")

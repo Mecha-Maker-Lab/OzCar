@@ -7,21 +7,19 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.ozcar.core.data.settings.enumOrNull
-import com.ozcar.core.domain.model.SyncErrorKind
 import com.ozcar.core.data.di.StateStore
+import com.ozcar.core.data.settings.enumOrNull
 import com.ozcar.core.domain.model.AppState
+import com.ozcar.core.domain.model.SyncErrorKind
 import com.ozcar.core.domain.repository.AppStateRepository
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 /** حالة التطبيق المحلية في DataStore منفصل عن الإعدادات (لا تُزامن). */
 @Singleton
-class DataStoreAppStateRepository @Inject constructor(
-    @StateStore private val store: DataStore<Preferences>,
-) : AppStateRepository {
+class DataStoreAppStateRepository @Inject constructor(@StateStore private val store: DataStore<Preferences>) : AppStateRepository {
 
     override val state: Flow<AppState> = store.data.map { p ->
         AppState(

@@ -15,12 +15,11 @@ internal fun CarContext.icon(res: Int): CarIcon = CarIcon.Builder(IconCompat.cre
 internal fun bitmapIcon(bitmap: Bitmap): CarIcon = CarIcon.Builder(IconCompat.createWithBitmap(bitmap)).build()
 
 /** زر بأيقونة ووصف للقارئ الصوتي. */
-internal fun CarContext.iconAction(res: Int, label: Int, onClick: () -> Unit): Action =
-    Action.Builder()
-        .setIcon(icon(res))
-        .setTitle(getString(label))
-        .setOnClickListener(onClick)
-        .build()
+internal fun CarContext.iconAction(res: Int, label: Int, onClick: () -> Unit): Action = Action.Builder()
+    .setIcon(icon(res))
+    .setTitle(getString(label))
+    .setOnClickListener(onClick)
+    .build()
 
 /** نص الخطأ المناسب لكل نوع خطأ. */
 internal fun CarContext.errorText(error: AppError?): String = getString(

@@ -71,8 +71,16 @@ fun AppPickerScreen(state: PickerUiState, iconLoader: suspend (String) -> Bitmap
     val keys = Modifier.onPreviewKeyEvent { e ->
         if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
         when {
-            e.isCtrlPressed && e.key == Key.F -> { focus.requestFocus(); true }
-            e.key == Key.Escape -> { onBack(); true }
+            e.isCtrlPressed && e.key == Key.F -> {
+                focus.requestFocus()
+                true
+            }
+
+            e.key == Key.Escape -> {
+                onBack()
+                true
+            }
+
             else -> false
         }
     }
@@ -110,6 +118,7 @@ fun AppPickerScreen(state: PickerUiState, iconLoader: suspend (String) -> Bitmap
                 Spacer(Modifier.size(Spacing.sm))
                 when {
                     state.loading -> LoadingState(stringResource(R.string.picker_loading))
+
                     state.error || state.items.isEmpty() -> OzStateView(
                         OzMood.SEARCHING,
                         stringResource(R.string.picker_empty_title),
@@ -117,6 +126,7 @@ fun AppPickerScreen(state: PickerUiState, iconLoader: suspend (String) -> Bitmap
                         actionLabel = if (state.query.isNotEmpty()) stringResource(R.string.picker_clear) else null,
                         onAction = { onEvent(PickerEvent.Query("")) },
                     )
+
                     else -> LazyColumn(contentPadding = PaddingValues(bottom = Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                         items(state.items, key = { it.app.packageName }) { item -> PickerRow(item, iconLoader, onEvent) }
                     }

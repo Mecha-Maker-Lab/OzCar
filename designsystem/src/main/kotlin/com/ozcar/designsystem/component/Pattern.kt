@@ -39,12 +39,14 @@ fun PatternBackground(modifier: Modifier = Modifier, content: @Composable BoxSco
                                 drawCircle(color, line * 1.6f, Offset(unit * 0.08f, unit * 0.32f))
                                 drawCircle(color, line * 1.6f, Offset(unit * 0.47f, unit * 0.32f))
                             }
+
                             1 -> {
                                 drawCircle(color, unit * 0.09f, Offset(unit * 0.3f, unit * 0.5f), style = Stroke(line))
                                 drawCircle(color, unit * 0.03f, Offset(unit * 0.3f, unit * 0.5f))
                                 drawLine(color, Offset(unit * 0.3f, unit * 0.5f), Offset(unit * 0.62f, unit * 0.36f), line * 2)
                                 drawCircle(color, unit * 0.05f, Offset(unit * 0.62f, unit * 0.36f), style = Stroke(line))
                             }
+
                             else -> translate(unit * 0.25f, unit * 0.25f) {
                                 drawAppSymbolOutline(color, unit * 0.4f, line)
                             }
@@ -62,15 +64,18 @@ fun PatternBackground(modifier: Modifier = Modifier, content: @Composable BoxSco
 }
 
 /** رمز التطبيق مبسّطًا كخطوط فقط للنمط. */
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawAppSymbolOutline(
-    color: androidx.compose.ui.graphics.Color,
-    s: Float,
-    line: Float,
-) {
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawAppSymbolOutline(color: androidx.compose.ui.graphics.Color, s: Float, line: Float) {
     drawRoundRect(color, Offset.Zero, androidx.compose.ui.geometry.Size(s, s * 0.7f), androidx.compose.ui.geometry.CornerRadius(s * 0.1f), style = Stroke(line))
     val t = s * 0.22f
-    for (r in 0..1) for (col in 0..1) {
-        drawRect(color, Offset(s * 0.24f + col * (t + s * 0.06f), s * 0.1f + r * (t + s * 0.04f)), androidx.compose.ui.geometry.Size(t, t), style = Stroke(line))
+    for (r in 0..1) {
+        for (col in 0..1) {
+            drawRect(
+                color,
+                Offset(s * 0.24f + col * (t + s * 0.06f), s * 0.1f + r * (t + s * 0.04f)),
+                androidx.compose.ui.geometry.Size(t, t),
+                style = Stroke(line),
+            )
+        }
     }
     drawCircle(color, line * 2, Offset(s * 0.5f, s * 0.82f))
 }

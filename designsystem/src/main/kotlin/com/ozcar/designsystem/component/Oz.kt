@@ -37,13 +37,7 @@ object OzFrame {
  * @param wave زاوية إضافية لذراع التلويح/الإشارة (للحركة).
  */
 @Composable
-fun OzRobot(
-    mood: OzMood,
-    modifier: Modifier = Modifier,
-    description: String? = null,
-    mirror: Boolean = false,
-    wave: Float = 0f,
-) {
+fun OzRobot(mood: OzMood, modifier: Modifier = Modifier, description: String? = null, mirror: Boolean = false, wave: Float = 0f) {
     val c = Oz.colors
     Canvas(modifier.semantics { if (description != null) contentDescription = description }) {
         val k = minOf(size.width / OzFrame.WIDTH, size.height / OzFrame.HEIGHT)
@@ -105,7 +99,13 @@ fun DrawScope.drawOz(mood: OzMood, c: OzColors, wave: Float = 0f) {
 
     // الرأس: لوح مبرشم بزاوية مقطوعة (قطع لوح) وهوائي بمفصل
     val head = Path().apply {
-        moveTo(56f, 38f); lineTo(134f, 38f); lineTo(146f, 50f); lineTo(146f, 100f); lineTo(54f, 100f); lineTo(54f, 40f); close()
+        moveTo(56f, 38f)
+        lineTo(134f, 38f)
+        lineTo(146f, 50f)
+        lineTo(146f, 100f)
+        lineTo(54f, 100f)
+        lineTo(54f, 40f)
+        close()
     }
     drawPath(head, body)
     drawPath(head, ink, style = st)
@@ -155,10 +155,12 @@ private fun DrawScope.drawEyes(mood: OzMood, c: OzColors) {
         OzMood.HAPPY -> listOf(OzFrame.leftEye, OzFrame.rightEye).forEach {
             drawArc(eye, 180f, 180f, false, Offset(it.x - 8f, it.y - 4f), Size(16f, 14f), style = Stroke(4f, cap = StrokeCap.Round))
         }
+
         OzMood.CONFUSED -> {
             drawRect(eye, Offset(OzFrame.leftEye.x - 7f, OzFrame.leftEye.y - 5f), Size(14f, 10f))
             drawRect(eye, Offset(OzFrame.rightEye.x - 5f, OzFrame.rightEye.y - 2f), Size(10f, 5f))
         }
+
         else -> listOf(OzFrame.leftEye, OzFrame.rightEye).forEach {
             drawRect(eye, Offset(it.x - 7f + look, it.y - 5f), Size(14f, 10f))
         }
@@ -181,8 +183,12 @@ private fun DrawScope.drawCarKey(at: Offset, c: OzColors) {
     drawCircle(c.ink, 4f, at + Offset(-1f, 0f), style = Stroke(2f))
     drawCircle(c.ink, 2f, at + Offset(-1f, 14f))
     val blade = Path().apply {
-        moveTo(at.x - 5f, at.y + 24f); lineTo(at.x + 3f, at.y + 24f); lineTo(at.x + 3f, at.y + 50f)
-        lineTo(at.x - 1f, at.y + 46f); lineTo(at.x - 5f, at.y + 50f); close()
+        moveTo(at.x - 5f, at.y + 24f)
+        lineTo(at.x + 3f, at.y + 24f)
+        lineTo(at.x + 3f, at.y + 50f)
+        lineTo(at.x - 1f, at.y + 46f)
+        lineTo(at.x - 5f, at.y + 50f)
+        close()
     }
     drawPath(blade, c.surface)
     drawPath(blade, c.ink, style = st)

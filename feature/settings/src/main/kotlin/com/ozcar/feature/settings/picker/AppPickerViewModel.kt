@@ -10,6 +10,7 @@ import com.ozcar.core.domain.result.Outcome
 import com.ozcar.core.domain.usecase.AddFavoriteUseCase
 import com.ozcar.core.domain.usecase.SearchInstalledAppsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -20,18 +21,12 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** تطبيق في قائمة الاختيار، مع علامة إن كان مضافًا مسبقًا. */
 data class PickerItem(val app: InstalledApp, val added: Boolean)
 
 /** حالة شاشة الاختيار. نص البحث محفوظ في SavedStateHandle ليبقى بعد موت العملية. */
-data class PickerUiState(
-    val query: String = "",
-    val loading: Boolean = true,
-    val items: List<PickerItem> = emptyList(),
-    val error: Boolean = false,
-)
+data class PickerUiState(val query: String = "", val loading: Boolean = true, val items: List<PickerItem> = emptyList(), val error: Boolean = false)
 
 sealed interface PickerEvent {
     data class Query(val text: String) : PickerEvent
@@ -63,6 +58,7 @@ class AppPickerViewModel @Inject constructor(
     fun onEvent(event: PickerEvent) {
         when (event) {
             is PickerEvent.Query -> saved[KEY_QUERY] = event.text
+
             is PickerEvent.Add -> viewModelScope.launch {
                 if (add(event.packageName) is Outcome.Success) sync.scheduleDebounced()
             }

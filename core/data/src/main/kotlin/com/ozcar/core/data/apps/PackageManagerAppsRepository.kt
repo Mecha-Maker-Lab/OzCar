@@ -7,17 +7,15 @@ import com.ozcar.core.domain.di.IoDispatcher
 import com.ozcar.core.domain.model.InstalledApp
 import com.ozcar.core.domain.repository.InstalledAppsRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
 
 /** التطبيقات القابلة للتشغيل من مشغّل الهاتف، باستثناء OzCar نفسه. */
 @Singleton
-class PackageManagerAppsRepository @Inject constructor(
-    @ApplicationContext private val context: Context,
-    @IoDispatcher private val io: CoroutineDispatcher,
-) : InstalledAppsRepository {
+class PackageManagerAppsRepository @Inject constructor(@ApplicationContext private val context: Context, @IoDispatcher private val io: CoroutineDispatcher) :
+    InstalledAppsRepository {
 
     override suspend fun launchableApps(): List<InstalledApp> = withContext(io) {
         val pm = context.packageManager

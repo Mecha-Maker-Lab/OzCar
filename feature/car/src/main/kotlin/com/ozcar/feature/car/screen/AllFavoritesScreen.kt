@@ -12,11 +12,7 @@ import com.ozcar.core.domain.usecase.FavoriteEntry
 import com.ozcar.feature.car.R
 
 /** قائمة كل المفضلة عندما يتجاوز عددها حد الشبكة الذي تسمح به السيارة (المفضلة بلا حد في نسخة full). */
-class AllFavoritesScreen(
-    carContext: CarContext,
-    private val entries: List<FavoriteEntry>,
-    private val onOpen: (String) -> Unit,
-) : Screen(carContext) {
+class AllFavoritesScreen(carContext: CarContext, private val entries: List<FavoriteEntry>, private val onOpen: (String) -> Unit) : Screen(carContext) {
     override fun onGetTemplate(): Template {
         val items = ItemList.Builder()
         entries.forEach { e ->

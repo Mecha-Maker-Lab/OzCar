@@ -13,12 +13,12 @@ import androidx.core.content.res.ResourcesCompat
 import com.ozcar.core.domain.repository.SettingsRepository
 import com.ozcar.designsystem.R as DsR
 import com.ozcar.feature.car.R
+import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import java.util.Locale
 
 /**
  * طبقة التصحيح على شاشة السيارة: نافذة صغيرة فوق التطبيق المفتوح تعرض
@@ -43,9 +43,10 @@ class DebugOverlay(
         job = scope.launch {
             controller.state.combine(settings.settings) { s, cfg -> Triple(cfg.debugOverlay, s.displayId, s) }
                 .collectLatest { (enabled, displayId, s) ->
-                    if (enabled && displayId != null && s.spec != null && s.phase == StreamPhase.RUNNING) {
+                    val spec = s.spec.takeIf { s.phase == StreamPhase.RUNNING }
+                    if (enabled && displayId != null && spec != null) {
                         show(displayId)
-                        update(displayId, s.spec.width, s.spec.height)
+                        update(displayId, spec.width, spec.height)
                     } else {
                         hide()
                     }

@@ -14,10 +14,7 @@ import javax.inject.Inject
 /**
  * يعدّل الإعدادات التي تُزامن، ويحدّث تاريخ التعديل UTC حتى يفوز التغيير الأحدث بين الأجهزة.
  */
-class UpdateSyncedSettingsUseCase @Inject constructor(
-    private val repo: SettingsRepository,
-    private val clock: Clock,
-) {
+class UpdateSyncedSettingsUseCase @Inject constructor(private val repo: SettingsRepository, private val clock: Clock) {
     suspend fun language(value: AppLanguage) = edit { it.copy(language = value) }
     suspend fun theme(value: ThemeMode) = edit { it.copy(themeMode = value) }
     suspend fun darkStyle(value: DarkStyle) = edit { it.copy(darkStyle = value) }

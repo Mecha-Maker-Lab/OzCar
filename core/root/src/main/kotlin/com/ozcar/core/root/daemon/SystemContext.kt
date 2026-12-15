@@ -34,8 +34,7 @@ internal object SystemContext {
         override fun getOpPackageName(): String = SHELL_PACKAGE
 
         @RequiresApi(Build.VERSION_CODES.S)
-        override fun getAttributionSource(): AttributionSource =
-            AttributionSource.Builder(Process.myUid()).setPackageName(SHELL_PACKAGE).build()
+        override fun getAttributionSource(): AttributionSource = AttributionSource.Builder(Process.myUid()).setPackageName(SHELL_PACKAGE).build()
 
         override fun getApplicationContext(): Context = this
     }

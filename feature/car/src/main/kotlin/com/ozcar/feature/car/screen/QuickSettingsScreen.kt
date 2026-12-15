@@ -24,11 +24,7 @@ import kotlinx.coroutines.launch
  * إعدادات سريعة على شاشة السيارة: طبقة التصحيح، طريقة إدخال النص (A أو B أو C أو B+C)،
  * ونقل التطبيق المفتوح إلى الهاتف. بقية الإعدادات على الهاتف.
  */
-class QuickSettingsScreen(
-    carContext: CarContext,
-    private val deps: CarDependencies,
-    private val controller: StreamController,
-) : Screen(carContext) {
+class QuickSettingsScreen(carContext: CarContext, private val deps: CarDependencies, private val controller: StreamController) : Screen(carContext) {
     private var settings: AppSettings? = null
 
     init {
@@ -45,7 +41,11 @@ class QuickSettingsScreen(
         val s = settings ?: return ListTemplate.Builder().setHeader(header).setLoading(true).build()
 
         val general = ItemList.Builder()
-            .addItem(toggleRow(R.string.car_setting_debug, s.debugOverlay) { on -> lifecycleScope.launch { deps.settings.update { it.copy(debugOverlay = on) } } })
+            .addItem(
+                toggleRow(R.string.car_setting_debug, s.debugOverlay) { on ->
+                    lifecycleScope.launch { deps.settings.update { it.copy(debugOverlay = on) } }
+                },
+            )
             .addItem(
                 Row.Builder().setTitle(carContext.getString(R.string.car_return_to_phone)).setOnClickListener {
                     lifecycleScope.launch { controller.onDisconnect() }
@@ -70,9 +70,8 @@ class QuickSettingsScreen(
             .build()
     }
 
-    private fun toggleRow(label: Int, checked: Boolean, onChange: (Boolean) -> Unit): Row =
-        Row.Builder()
-            .setTitle(carContext.getString(label))
-            .setToggle(Toggle.Builder { onChange(it) }.setChecked(checked).build())
-            .build()
+    private fun toggleRow(label: Int, checked: Boolean, onChange: (Boolean) -> Unit): Row = Row.Builder()
+        .setTitle(carContext.getString(label))
+        .setToggle(Toggle.Builder { onChange(it) }.setChecked(checked).build())
+        .build()
 }

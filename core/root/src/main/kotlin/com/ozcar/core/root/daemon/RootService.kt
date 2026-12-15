@@ -8,10 +8,7 @@ import com.ozcar.core.root.IOzRootService
  * تنفيذ واجهة عملية الجذر. كل استدعاء يتحقق أن المتصل هو تطبيق OzCar نفسه (نفس uid)،
  * فلا يستطيع أي تطبيق آخر استخدام صلاحية root حتى لو حصل على هذا الـ Binder.
  */
-internal class RootService(
-    private val allowedUid: Int,
-    private val onShutdown: () -> Unit,
-) : IOzRootService.Stub() {
+internal class RootService(private val allowedUid: Int, private val onShutdown: () -> Unit) : IOzRootService.Stub() {
     private val displays = Displays()
     private val input = Input()
 

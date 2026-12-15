@@ -21,12 +21,7 @@ import kotlinx.serialization.Serializable
 
 /** خريطة التنقل على الهاتف: المفضلة ← اختيار تطبيق، المفضلة ← الإعدادات. */
 @Composable
-fun OzCarNavHost(
-    nav: NavHostController,
-    host: SettingsHost,
-    iconLoader: suspend (String) -> Bitmap?,
-    banner: @Composable () -> Unit,
-) {
+fun OzCarNavHost(nav: NavHostController, host: SettingsHost, iconLoader: suspend (String) -> Bitmap?, banner: @Composable () -> Unit) {
     NavHost(nav, startDestination = HomeRoute) {
         composable<HomeRoute> {
             FavoritesRoute(

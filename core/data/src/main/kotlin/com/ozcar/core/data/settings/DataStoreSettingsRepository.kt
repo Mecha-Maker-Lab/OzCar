@@ -17,21 +17,19 @@ import com.ozcar.core.domain.policy.InputMethodRules
 import com.ozcar.core.domain.repository.SettingsRepository
 import com.ozcar.core.domain.result.AppError
 import com.ozcar.core.domain.result.Outcome
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.map
 import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
 
 /**
  * الإعدادات في Preferences DataStore. القيم غير المعروفة (من إصدار أحدث مثلًا) تعود للافتراضي
  * بدل أن تُسقط التطبيق، والكتابة ذرية دائمًا (DataStore يكتب ملفًا مؤقتًا ثم يستبدله).
  */
 @Singleton
-class DataStoreSettingsRepository @Inject constructor(
-    @SettingsStore private val store: DataStore<Preferences>,
-) : SettingsRepository {
+class DataStoreSettingsRepository @Inject constructor(@SettingsStore private val store: DataStore<Preferences>) : SettingsRepository {
 
     override val settings: Flow<AppSettings> = store.data
         .catch { if (it is IOException) emit(androidx.datastore.preferences.core.emptyPreferences()) else throw it }
@@ -85,8 +83,7 @@ class DataStoreSettingsRepository @Inject constructor(
 }
 
 /** يحوّل نصًا إلى قيمة تعداد، أو null إن لم يكن معروفًا. */
-internal inline fun <reified E : Enum<E>> enumOrNull(name: String?): E? =
-    name?.let { n -> enumValues<E>().firstOrNull { it.name == n } }
+internal inline fun <reified E : Enum<E>> enumOrNull(name: String?): E? = name?.let { n -> enumValues<E>().firstOrNull { it.name == n } }
 
 /** يحوّل أخطاء الكتابة إلى أنواع أخطاء المجال (امتلاء التخزين خصوصًا). */
 internal suspend fun safeWrite(block: suspend () -> Unit): Outcome<Unit> = try {

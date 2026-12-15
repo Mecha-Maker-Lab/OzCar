@@ -53,7 +53,12 @@ internal class Input {
     fun pinch(displayId: Int, cx: Float, cy: Float, startSpan: Float, endSpan: Float, durationMs: Long) {
         val steps = PINCH_STEPS
         val downTime = SystemClock.uptimeMillis()
-        val props = Array(2) { i -> MotionEvent.PointerProperties().apply { id = i; toolType = MotionEvent.TOOL_TYPE_FINGER } }
+        val props = Array(2) { i ->
+            MotionEvent.PointerProperties().apply {
+                id = i
+                toolType = MotionEvent.TOOL_TYPE_FINGER
+            }
+        }
         fun coords(span: Float) = Array(2) { i ->
             MotionEvent.PointerCoords().apply {
                 x = cx + (if (i == 0) -span else span) / 2

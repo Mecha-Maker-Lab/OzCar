@@ -30,8 +30,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.ozcar.designsystem.theme.Motion
 import com.ozcar.designsystem.theme.Oz
-import kotlinx.coroutines.delay
 import kotlin.math.floor
+import kotlinx.coroutines.delay
 
 /**
  * مؤشر التحميل الميكانيكي: ذراع بمفصلين تدور بخطوات "تكة" (لا حركة ناعمة ولا ترس).

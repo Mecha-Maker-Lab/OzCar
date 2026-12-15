@@ -81,13 +81,7 @@ private enum class GatedAction { SHARE, CONTACT, MORE_APPS, PRIVACY }
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(
-    state: SettingsUiState,
-    host: SettingsHost,
-    onEvent: (SettingsEvent) -> Unit,
-    crashLog: suspend () -> String,
-    onBack: () -> Unit,
-) {
+fun SettingsScreen(state: SettingsUiState, host: SettingsHost, onEvent: (SettingsEvent) -> Unit, crashLog: suspend () -> String, onBack: () -> Unit) {
     val c = Oz.colors
     Scaffold(
         modifier = Modifier.onPreviewKeyEvent { e ->
@@ -119,7 +113,10 @@ fun SettingsScreen(
                 AboutSection(host)
             }
             if (wide) {
-                Row(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Spacing.md), horizontalArrangement = Arrangement.spacedBy(Spacing.lg)) {
+                Row(
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Spacing.md),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
+                ) {
                     Column(Modifier.weight(1f), content = first)
                     Column(Modifier.weight(1f), content = second)
                 }
@@ -168,7 +165,9 @@ private fun CarSetupSection(state: SettingsUiState, onEvent: (SettingsEvent) -> 
         }
         if (state.rootState != RootState.GRANTED) {
             Spacer(Modifier.size(Spacing.sm))
-            PillButton(stringResource(R.string.root_grant), { onEvent(SettingsEvent.GrantRoot) }, enabled = state.rootState != RootState.CHECKING, icon = DsR.drawable.ic_lock_open)
+            PillButton(stringResource(R.string.root_grant), {
+                onEvent(SettingsEvent.GrantRoot)
+            }, enabled = state.rootState != RootState.CHECKING, icon = DsR.drawable.ic_lock_open)
         }
     }
     Spacer(Modifier.size(Spacing.md))
@@ -195,7 +194,9 @@ private fun CarSetupSection(state: SettingsUiState, onEvent: (SettingsEvent) -> 
         failText = stringResource(R.string.root_denied),
     ) { onEvent(SettingsEvent.ExemptBattery(pkg)) }
     Spacer(Modifier.size(Spacing.sm))
-    SwitchRow(stringResource(R.string.debug_overlay), state.settings.debugOverlay, { onEvent(SettingsEvent.DebugOverlay(it, pkg)) }, icon = DsR.drawable.ic_speed)
+    SwitchRow(stringResource(R.string.debug_overlay), state.settings.debugOverlay, {
+        onEvent(SettingsEvent.DebugOverlay(it, pkg))
+    }, icon = DsR.drawable.ic_speed)
 }
 
 @Composable
@@ -241,8 +242,12 @@ private fun InputSection(state: SettingsUiState, host: SettingsHost, onEvent: (S
     var micDenied by rememberSaveable { mutableStateOf(false) }
     val methods = state.settings.inputMethods
     SectionHeader(stringResource(R.string.section_input))
-    SwitchRow(stringResource(R.string.input_car_keyboard), InputMethod.CAR_KEYBOARD in methods, { onEvent(SettingsEvent.ToggleInput(InputMethod.CAR_KEYBOARD)) }, DsR.drawable.ic_keyboard)
-    SwitchRow(stringResource(R.string.input_phone_keyboard), InputMethod.PHONE_KEYBOARD in methods, { onEvent(SettingsEvent.ToggleInput(InputMethod.PHONE_KEYBOARD)) }, DsR.drawable.ic_smartphone)
+    SwitchRow(stringResource(R.string.input_car_keyboard), InputMethod.CAR_KEYBOARD in methods, {
+        onEvent(SettingsEvent.ToggleInput(InputMethod.CAR_KEYBOARD))
+    }, DsR.drawable.ic_keyboard)
+    SwitchRow(stringResource(R.string.input_phone_keyboard), InputMethod.PHONE_KEYBOARD in methods, {
+        onEvent(SettingsEvent.ToggleInput(InputMethod.PHONE_KEYBOARD))
+    }, DsR.drawable.ic_smartphone)
     SwitchRow(stringResource(R.string.input_voice), InputMethod.VOICE in methods, { on ->
         if (on && !host.hasMicPermission()) rationale = true else onEvent(SettingsEvent.ToggleInput(InputMethod.VOICE))
     }, DsR.drawable.ic_mic)
@@ -275,7 +280,11 @@ private fun AppearanceSection(state: SettingsUiState, onEvent: (SettingsEvent) -
     SectionHeader(stringResource(R.string.section_appearance))
     PillChoice(
         stringResource(R.string.language),
-        listOf(AppLanguage.SYSTEM to stringResource(R.string.language_system), AppLanguage.ARABIC to stringResource(R.string.language_ar), AppLanguage.ENGLISH to stringResource(R.string.language_en)),
+        listOf(
+            AppLanguage.SYSTEM to stringResource(R.string.language_system),
+            AppLanguage.ARABIC to stringResource(R.string.language_ar),
+            AppLanguage.ENGLISH to stringResource(R.string.language_en),
+        ),
         state.settings.language,
     ) { onEvent(SettingsEvent.Language(it)) }
     PillChoice(
@@ -413,7 +422,10 @@ private fun DataSection(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit
             title = { Text(stringResource(R.string.clear_title)) },
             text = { Text(stringResource(R.string.clear_message)) },
             confirmButton = {
-                TextButton(onClick = { confirm = null; onEvent(SettingsEvent.ClearData(includeDrive)) }) {
+                TextButton(onClick = {
+                    confirm = null
+                    onEvent(SettingsEvent.ClearData(includeDrive))
+                }) {
                     Text(stringResource(R.string.clear_confirm), color = Oz.colors.error)
                 }
             },
@@ -436,5 +448,10 @@ private fun AboutSection(host: SettingsHost) {
         color = Oz.colors.inkMuted,
         modifier = Modifier.padding(bottom = Spacing.xl),
     )
-    if (gate) ParentalGateDialog(onPassed = { gate = false; host.openPrivacyPolicy() }, onDismiss = { gate = false })
+    if (gate) {
+        ParentalGateDialog(onPassed = {
+            gate = false
+            host.openPrivacyPolicy()
+        }, onDismiss = { gate = false })
+    }
 }

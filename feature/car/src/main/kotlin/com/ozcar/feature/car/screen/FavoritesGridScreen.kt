@@ -24,11 +24,7 @@ import kotlinx.coroutines.launch
  * شاشة السيارة الرئيسية: شبكة أيقونات التطبيقات المفضلة بالترتيب الذي اختاره المستخدم.
  * تتبع الوضع النهاري/الليلي لـ Android Auto تلقائيًا (القوالب الرسمية). الشريط العلوي: إعدادات سريعة.
  */
-class FavoritesGridScreen(
-    carContext: CarContext,
-    private val deps: CarDependencies,
-    private val controller: StreamController,
-) : Screen(carContext) {
+class FavoritesGridScreen(carContext: CarContext, private val deps: CarDependencies, private val controller: StreamController) : Screen(carContext) {
     private var entries: List<FavoriteEntry>? = null
     private val icons = HashMap<String, Bitmap>()
 
@@ -49,9 +45,11 @@ class FavoritesGridScreen(
 
     override fun onGetTemplate(): Template {
         val actions = ActionStrip.Builder()
-            .addAction(carContext.iconAction(DsR.drawable.ic_tune, R.string.car_quick_settings) {
-                screenManager.push(QuickSettingsScreen(carContext, deps, controller))
-            })
+            .addAction(
+                carContext.iconAction(DsR.drawable.ic_tune, R.string.car_quick_settings) {
+                    screenManager.push(QuickSettingsScreen(carContext, deps, controller))
+                },
+            )
             .build()
         val list = entries
         if (list == null) {

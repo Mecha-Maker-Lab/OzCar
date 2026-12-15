@@ -8,8 +8,8 @@ import com.ozcar.core.domain.repository.RootGateway
 import com.ozcar.core.domain.repository.SettingsRepository
 import com.ozcar.core.domain.usecase.ObserveFavoritesUseCase
 import com.ozcar.core.domain.usecase.UpdateSyncedSettingsUseCase
-import kotlinx.coroutines.CoroutineScope
 import javax.inject.Inject
+import kotlinx.coroutines.CoroutineScope
 
 /**
  * كل ما تحتاجه جلسة السيارة في مكان واحد. شاشات مكتبة السيارة لا تدعم الحقن مباشرة،

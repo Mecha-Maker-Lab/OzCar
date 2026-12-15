@@ -33,6 +33,7 @@ internal object Tasks {
         val service = atm ?: return null
         val getTasks = service.javaClass.methods.firstOrNull { it.name == "getTasks" } ?: return null
         val args = buildArgs(getTasks)
+
         @Suppress("UNCHECKED_CAST")
         val tasks = runCatching { getTasks.invoke(service, *args) as List<ActivityManager.RunningTaskInfo> }.getOrNull()
         return tasks?.firstOrNull { info ->

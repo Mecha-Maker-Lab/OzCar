@@ -19,8 +19,11 @@ fun DrawScope.drawLab(c: OzColors, origin: Offset, w: Float) {
     drawRect(c.surface, Offset(x, y - h), Size(w, h))
     drawRect(c.ink, Offset(x, y - h), Size(w, h), style = st)
     val roof = Path().apply {
-        moveTo(x - w * 0.04f, y - h); lineTo(x + w * 0.7f, y - h); lineTo(x + w * 0.6f, y - h - w * 0.16f)
-        lineTo(x + w * 0.06f, y - h - w * 0.16f); close()
+        moveTo(x - w * 0.04f, y - h)
+        lineTo(x + w * 0.7f, y - h)
+        lineTo(x + w * 0.6f, y - h - w * 0.16f)
+        lineTo(x + w * 0.06f, y - h - w * 0.16f)
+        close()
     }
     drawPath(roof, c.accent)
     drawPath(roof, c.ink, style = st)

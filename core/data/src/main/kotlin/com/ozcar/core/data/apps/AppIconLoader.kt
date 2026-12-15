@@ -6,17 +6,14 @@ import android.util.LruCache
 import androidx.core.graphics.drawable.toBitmap
 import com.ozcar.core.domain.di.IoDispatcher
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
 
 /** يحمّل أيقونات التطبيقات كصور نقطية بحجم ثابت، مع ذاكرة مؤقتة صغيرة. */
 @Singleton
-class AppIconLoader @Inject constructor(
-    @ApplicationContext private val context: Context,
-    @IoDispatcher private val io: CoroutineDispatcher,
-) {
+class AppIconLoader @Inject constructor(@ApplicationContext private val context: Context, @IoDispatcher private val io: CoroutineDispatcher) {
     private val cache = LruCache<String, Bitmap>(CACHE_SIZE)
 
     suspend fun load(packageName: String, sizePx: Int = DEFAULT_SIZE_PX): Bitmap? = withContext(io) {

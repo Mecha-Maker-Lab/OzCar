@@ -8,13 +8,7 @@ sealed interface TouchCommand {
     data class Up(val x: Float, val y: Float) : TouchCommand
 
     /** قرص بإصبعين حول نقطة: من مسافة إلى أخرى. */
-    data class Pinch(
-        val centerX: Float,
-        val centerY: Float,
-        val startSpan: Float,
-        val endSpan: Float,
-        val durationMs: Long,
-    ) : TouchCommand
+    data class Pinch(val centerX: Float, val centerY: Float, val startSpan: Float, val endSpan: Float, val durationMs: Long) : TouchCommand
 
     data class Key(val key: NavKey) : TouchCommand
 }
