@@ -3,6 +3,7 @@ plugins {
     id("ozcar.android.library")
     id("ozcar.hilt")
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.kover)
 }
 
 android {
@@ -22,4 +23,21 @@ dependencies {
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.turbine)
     testImplementation(libs.work.testing)
+}
+
+// بوابة التغطية: 70% على الأقل لطبقة البيانات (نستثني ربط Hilt والشبكة الحقيقية)
+kover {
+    currentProject {
+        createVariant("ozcar") { add("debug") }
+    }
+    reports {
+        filters {
+            excludes {
+                classes("*.di.*", "*_Factory*", "*_HiltModules*", "*Hilt_*", "*.HttpDriveApi*", "*.AppIconLoader*", "*.PackageManagerAppsRepository*")
+            }
+        }
+        variant("ozcar") {
+            verify { rule { minBound(70) } }
+        }
+    }
 }

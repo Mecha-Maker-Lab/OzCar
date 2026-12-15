@@ -59,7 +59,7 @@ object Palette {
 
     // ألوان الحالة مشتقة من نغمة اللون المميّز مع الحفاظ على تدرجها المعروف؛ التحذير توتي لا كهرماني
     val Success = Color(0xFF2E7D46)
-    val SuccessDark = Color(0xFF5CCB7E)
+    val SuccessDark = Color(0xFF9EE6B0)
     val Error = Color(0xFFB3261E)
     val ErrorDark = Color(0xFFF28B82)
     val Info = Color(0xFF245FB0)
