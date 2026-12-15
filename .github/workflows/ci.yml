@@ -51,7 +51,8 @@ jobs:
 
   security:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # تنزيل قاعدة NVD أول مرة بلا مفتاح API قد يستغرق وقتًا طويلًا
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,16 +66,22 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
-      # ثغرات المكتبات المعروفة (OWASP)
+      # قاعدة بيانات الثغرات تُحفظ بين التشغيلات فلا تُنزّل كاملة كل مرة
+      - uses: actions/cache@v4
+        with:
+          path: ~/.gradle/dependency-check-data
+          key: nvd-${{ github.run_id }}
+          restore-keys: nvd-
+      # ثغرات المكتبات المعروفة (OWASP)، وحدة بعد وحدة لأن القاعدة مشتركة
       - name: OWASP Dependency-Check
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
-        run: ./gradlew dependencyCheckAggregate --stacktrace
+        run: ./gradlew dependencyCheckAnalyze --no-configuration-cache --no-parallel --stacktrace
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: owasp
-          path: build/reports/dependency-check-report.*
+          path: '**/build/reports/dependency-check-report.*'
 
   emulator:
     runs-on: ubuntu-latest

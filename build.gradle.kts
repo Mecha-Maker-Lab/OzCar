@@ -42,10 +42,16 @@ subprojects {
     }
 }
 
-// فحص الثغرات المعروفة في المكتبات (OWASP): يفشل البناء عند ثغرة بدرجة 7 فأعلى
-dependencyCheck {
-    failBuildOnCVSS = 7f
-    formats = listOf("HTML", "SARIF")
-    nvd.apiKey = System.getenv("NVD_API_KEY")
-    analyzers.assemblyEnabled = false
+// فحص الثغرات المعروفة في المكتبات (OWASP): يفشل البناء عند ثغرة بدرجة 7 فأعلى.
+// نفحص كل وحدة على حدة (dependencyCheckAnalyze) لأن الفحص المجمّع يحلّ تبعيات وحدات أخرى
+// وهذا ممنوع في Gradle 9. ونفحص فقط ما يُشحن داخل التطبيق (release runtime).
+allprojects {
+    apply(plugin = rootProject.libs.plugins.dependency.check.get().pluginId)
+    configure<org.owasp.dependencycheck.gradle.extension.DependencyCheckExtension> {
+        failBuildOnCVSS = 7f
+        formats = listOf("HTML", "SARIF")
+        nvd.apiKey = System.getenv("NVD_API_KEY")
+        analyzers.assemblyEnabled = false
+        scanConfigurations = listOf("releaseRuntimeClasspath", "fullReleaseRuntimeClasspath", "runtimeClasspath")
+    }
 }
