@@ -60,6 +60,11 @@ class AdsManager @Inject constructor(
         if (consent.canRequestAds()) startSdk()
     }
 
+    /** نموذج تغيير الموافقة في أي وقت. */
+    fun showPrivacyOptions(activity: Activity) {
+        UserMessagingPlatform.showPrivacyOptionsForm(activity) { }
+    }
+
     private fun startSdk() {
         if (!started.compareAndSet(false, true)) return
         MobileAds.setRequestConfiguration(

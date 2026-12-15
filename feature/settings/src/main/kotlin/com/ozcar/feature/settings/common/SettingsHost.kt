@@ -13,6 +13,9 @@ interface SettingsHost {
     fun openPrivacyPolicy()
     fun openLicenses()
 
+    /** خيارات خصوصية الإعلانات (نموذج UMP من Google). */
+    fun openAdPrivacyOptions()
+
     /** يعرض الإعلان الاختياري بمكافأة. يعيد true إن شاهده المستخدم حتى النهاية. */
     suspend fun showRewardedAd(): Boolean
 

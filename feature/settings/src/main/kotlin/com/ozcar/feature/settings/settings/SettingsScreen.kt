@@ -353,6 +353,7 @@ private fun AdsSection(state: SettingsUiState, host: SettingsHost, onEvent: (Set
     }
     if (state.transient.rewardUnavailable) ResultLine(stringResource(R.string.ads_rewarded_unavailable), Oz.colors.warning)
     Text(stringResource(R.string.ads_note), style = MaterialTheme.typography.bodySmall, color = Oz.colors.inkMuted)
+    LinkRow(DsR.drawable.ic_policy, stringResource(R.string.ads_privacy), host::openAdPrivacyOptions)
     if (gate) {
         ParentalGateDialog(onPassed = {
             gate = false

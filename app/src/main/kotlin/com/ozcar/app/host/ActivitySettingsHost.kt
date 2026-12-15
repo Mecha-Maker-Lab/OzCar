@@ -80,6 +80,8 @@ class ActivitySettingsHost(
 
     override fun openLicenses() = open(Intent(activity, OssLicensesMenuActivity::class.java))
 
+    override fun openAdPrivacyOptions() = ads.showPrivacyOptions(activity)
+
     override suspend fun showRewardedAd(): Boolean = ads.showRewarded(activity)
 
     override suspend fun requestMicPermission(): Boolean {

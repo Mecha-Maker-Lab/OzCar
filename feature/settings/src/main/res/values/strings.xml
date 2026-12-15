@@ -103,6 +103,7 @@
     <string name="ads_rewarded">Watch an ad for 24 hours without banners</string>
     <string name="ads_rewarded_unavailable">No ad available right now. Try again later.</string>
     <string name="ads_free_until">No banners until %1$s</string>
+    <string name="ads_privacy">Ad privacy choices</string>
     <string name="ads_note">Ads appear only on phone screens, never on the car screen.</string>
 
     <string name="share_app">Share OzCar</string>

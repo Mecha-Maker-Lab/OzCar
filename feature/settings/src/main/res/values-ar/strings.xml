@@ -100,6 +100,7 @@
     <string name="ads_rewarded">مشاهدة إعلان مقابل 24 ساعة بلا إعلانات شريطية</string>
     <string name="ads_rewarded_unavailable">لا يتوفر إعلان الآن. المحاولة لاحقًا ممكنة.</string>
     <string name="ads_free_until">بلا إعلانات شريطية حتى %1$s</string>
+    <string name="ads_privacy">خيارات خصوصية الإعلانات</string>
     <string name="ads_note">تظهر الإعلانات على شاشات الهاتف فقط، ولا تظهر على شاشة السيارة أبدًا.</string>
 
     <string name="share_app">مشاركة OzCar</string>
