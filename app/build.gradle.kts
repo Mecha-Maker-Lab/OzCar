@@ -33,8 +33,8 @@ android {
     defaultConfig {
         // اسم التطبيق ومعرّف الحزمة ثابتان بعد الإصدار الأول ولا يتغيران أبدًا
         applicationId = "com.ozcar.app"
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
         manifestPlaceholders["admobAppId"] = admobAppId
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBanner\"")
         buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobRewarded\"")

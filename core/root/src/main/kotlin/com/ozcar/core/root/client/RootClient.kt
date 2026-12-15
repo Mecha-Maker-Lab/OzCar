@@ -53,8 +53,11 @@ class RootClient @Inject constructor(
                 return@withLock Outcome.Success(Unit)
             }
             _state.value = RootState.CHECKING
-            if (!su.isSuPresent()) return@withLock fail(RootState.UNAVAILABLE, AppError.RootUnavailable)
-            if (!su.requestGrant()) return@withLock fail(RootState.DENIED, AppError.RootDenied)
+            when (su.requestGrant()) {
+                SuLauncher.Grant.MISSING -> return@withLock fail(RootState.UNAVAILABLE, AppError.RootUnavailable)
+                SuLauncher.Grant.DENIED -> return@withLock fail(RootState.DENIED, AppError.RootDenied)
+                SuLauncher.Grant.GRANTED -> Unit
+            }
             RootConnection.clear()
             if (!su.startDaemon(context)) return@withLock fail(RootState.DENIED, AppError.RootDaemonLost)
             val attached = withTimeoutOrNull(ATTACH_TIMEOUT_MS) { RootConnection.service.filterNotNull().first() }

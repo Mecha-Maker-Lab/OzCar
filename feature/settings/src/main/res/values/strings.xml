@@ -49,7 +49,7 @@
 
     <string name="root_status">Root access</string>
     <string name="root_granted">Granted</string>
-    <string name="root_denied">Denied. Allow OzCar in your root manager.</string>
+    <string name="root_denied">Denied. Open Magisk, KernelSU or APatch, allow OzCar, then tap “Grant root” again.</string>
     <string name="root_unavailable">No root found (Magisk, KernelSU or APatch).</string>
     <string name="root_unknown">Not checked yet</string>
     <string name="root_checking">Checking…</string>
