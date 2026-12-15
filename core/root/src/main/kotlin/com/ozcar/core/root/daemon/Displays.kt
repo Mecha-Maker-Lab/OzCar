@@ -7,6 +7,7 @@ import android.hardware.display.VirtualDisplay
 import android.hardware.display.VirtualDisplayConfig
 import android.os.Build
 import android.view.Surface
+import androidx.annotation.RequiresApi
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -19,7 +20,7 @@ import java.util.concurrent.ConcurrentHashMap
  */
 @SuppressLint("PrivateApi", "DiscouragedPrivateApi", "WrongConstant")
 internal class Displays {
-    private val displays = ConcurrentHashMap<Int, VirtualDisplay>()
+    private val active = ConcurrentHashMap<Int, VirtualDisplay>()
 
     private val displayManager: DisplayManager by lazy {
         DisplayManager::class.java.getDeclaredConstructor(Context::class.java)
@@ -41,21 +42,22 @@ internal class Displays {
             displayManager.createVirtualDisplay(name, width, height, dpi, surface, flags)
         } ?: return INVALID
         val id = display.display.displayId
-        displays[id] = display
+        active[id] = display
         return id
     }
 
     fun release(displayId: Int) {
-        displays.remove(displayId)?.release()
+        active.remove(displayId)?.release()
     }
 
     fun releaseAll() {
-        displays.keys.toList().forEach(::release)
+        active.keys.toList().forEach(::release)
     }
 
-    fun exists(displayId: Int) = displays.containsKey(displayId)
+    fun exists(displayId: Int) = active.containsKey(displayId)
 
     /** ينشئ الشاشة بالإعداد الكامل (لمعدل التحديث) عبر انعكاس لأن التوقيع اختلف بين الإصدارات. */
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     private fun createWithConfig(config: VirtualDisplayConfig): VirtualDisplay? {
         val method = DisplayManager::class.java.methods.firstOrNull {
             it.name == "createVirtualDisplay" && it.parameterTypes.firstOrNull() == VirtualDisplayConfig::class.java
