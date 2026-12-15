@@ -33,7 +33,17 @@ kover {
     reports {
         filters {
             excludes {
-                classes("*.di.*", "*_Factory*", "*_HiltModules*", "*Hilt_*", "*.HttpDriveApi*", "*.AppIconLoader*", "*.PackageManagerAppsRepository*")
+                classes(
+                    "*.di.*",
+                    "hilt_aggregated_deps.*",
+                    "*_AssistedFactory_Impl*",
+                    "*_Factory*",
+                    "*_HiltModules*",
+                    "*Hilt_*",
+                    "*.HttpDriveApi*",
+                    "*.AppIconLoader*",
+                    "*.PackageManagerAppsRepository*",
+                )
             }
         }
         variant("ozcar") {

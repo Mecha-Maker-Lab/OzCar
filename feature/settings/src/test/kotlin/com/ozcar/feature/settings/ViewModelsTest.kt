@@ -55,8 +55,12 @@ class ViewModelsTest {
     private fun favoritesVm(repo: FakeFavoritesRepo, root: FakeRootGateway = FakeRootGateway(), sync: FakeSync = FakeSync()): FavoritesViewModel {
         val installed = FakeInstalledRepo(apps)
         return FavoritesViewModel(
-            ObserveFavoritesUseCase(repo, installed), root, MoveFavoriteUseCase(repo, clock),
-            RemoveFavoriteUseCase(repo, clock), RestoreFavoriteUseCase(repo, clock), sync,
+            ObserveFavoritesUseCase(repo, installed),
+            root,
+            MoveFavoriteUseCase(repo, clock),
+            RemoveFavoriteUseCase(repo, clock),
+            RestoreFavoriteUseCase(repo, clock),
+            sync,
         )
     }
 
@@ -86,8 +90,11 @@ class ViewModelsTest {
         val installed = FakeInstalledRepo(apps)
         val saved = SavedStateHandle()
         val vm = AppPickerViewModel(
-            saved, SearchInstalledAppsUseCase(installed),
-            AddFavoriteUseCase(repo, installed, FavoritesPolicy(null), clock) { "id1" }, repo, FakeSync(),
+            saved,
+            SearchInstalledAppsUseCase(installed),
+            AddFavoriteUseCase(repo, installed, FavoritesPolicy(null), clock) { "id1" },
+            repo,
+            FakeSync(),
         )
         backgroundScope.launch { vm.state.collect {} }
         advanceTimeBy(200)
@@ -111,7 +118,14 @@ class ViewModelsTest {
     }
 
     private fun settingsVm(d: SettingsDeps) = SettingsViewModel(
-        d.settings, d.appState, d.favorites, d.root, d.sync, d.crash, UpdateSyncedSettingsUseCase(d.settings, clock), clock,
+        d.settings,
+        d.appState,
+        d.favorites,
+        d.root,
+        d.sync,
+        d.crash,
+        UpdateSyncedSettingsUseCase(d.settings, clock),
+        clock,
     )
 
     @Test fun `settings changes, root actions and reward`() = runTest(dispatcher) {

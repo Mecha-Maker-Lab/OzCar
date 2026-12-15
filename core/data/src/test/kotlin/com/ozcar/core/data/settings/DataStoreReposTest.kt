@@ -8,6 +8,7 @@ import com.ozcar.core.data.favorites.FavoritesBackup
 import com.ozcar.core.domain.model.AppLanguage
 import com.ozcar.core.domain.model.FavoriteApp
 import com.ozcar.core.domain.model.InputMethod
+import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -17,14 +18,12 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 class DataStoreReposTest {
     @get:Rule val tmp = TemporaryFolder()
 
-    private fun TestScope.store(name: String) =
-        PreferenceDataStoreFactory.create(scope = backgroundScope) { File(tmp.root, "$name.preferences_pb") }
+    private fun TestScope.store(name: String) = PreferenceDataStoreFactory.create(scope = backgroundScope) { File(tmp.root, "$name.preferences_pb") }
 
     @Test fun `settings round trip and defaults`() = runTest {
         val repo = DataStoreSettingsRepository(store("s"))

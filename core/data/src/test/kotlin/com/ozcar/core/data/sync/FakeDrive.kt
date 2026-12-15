@@ -9,8 +9,14 @@ class FakeDrive : DriveApi {
 
     private fun check() = failWith?.let { throw DriveException(it) }
 
-    override suspend fun list(): List<RemoteFile> { check(); return files.map { (id, v) -> RemoteFile(id, v.first) } }
-    override suspend fun download(id: String): ByteArray { check(); return files.getValue(id).second }
+    override suspend fun list(): List<RemoteFile> {
+        check()
+        return files.map { (id, v) -> RemoteFile(id, v.first) }
+    }
+    override suspend fun download(id: String): ByteArray {
+        check()
+        return files.getValue(id).second
+    }
     override suspend fun upload(name: String, bytes: ByteArray): RemoteFile {
         check()
         failUploadWith?.let { throw DriveException(it) }
@@ -18,5 +24,8 @@ class FakeDrive : DriveApi {
         files[id] = name to bytes
         return RemoteFile(id, name)
     }
-    override suspend fun delete(id: String) { check(); files.remove(id) }
+    override suspend fun delete(id: String) {
+        check()
+        files.remove(id)
+    }
 }

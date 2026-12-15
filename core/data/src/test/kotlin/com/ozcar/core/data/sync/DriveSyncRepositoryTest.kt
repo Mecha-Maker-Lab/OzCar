@@ -33,22 +33,35 @@ class DriveSyncRepositoryTest {
 
     private val settings = object : SettingsRepository {
         override val settings = settingsState
-        override suspend fun update(transform: (AppSettings) -> AppSettings): Outcome<Unit> { settingsState.value = transform(settingsState.value); return Outcome.Success(Unit) }
+        override suspend fun update(transform: (AppSettings) -> AppSettings): Outcome<Unit> {
+            settingsState.value = transform(settingsState.value)
+            return Outcome.Success(Unit)
+        }
         override suspend fun clear(): Outcome<Unit> = Outcome.Success(Unit)
     }
     private val favorites = object : FavoritesRepository {
         override val favorites = records.map { r -> r.filterNot { it.deleted } }
         override suspend fun allRecords() = records.value
-        override suspend fun replaceAll(records: List<FavoriteApp>): Outcome<Unit> { this@DriveSyncRepositoryTest.records.value = records; return Outcome.Success(Unit) }
+        override suspend fun replaceAll(records: List<FavoriteApp>): Outcome<Unit> {
+            this@DriveSyncRepositoryTest.records.value = records
+            return Outcome.Success(Unit)
+        }
         override suspend fun clear(): Outcome<Unit> = Outcome.Success(Unit)
     }
     private val appState = object : AppStateRepository {
         override val state = appStateFlow
-        override suspend fun update(transform: (AppState) -> AppState) { appStateFlow.value = transform(appStateFlow.value) }
+        override suspend fun update(transform: (AppState) -> AppState) {
+            appStateFlow.value = transform(appStateFlow.value)
+        }
     }
     private val repo = DriveSyncRepository(
-        drive, settings, favorites, SyncMerger(), { now },
-        SyncScheduler(ApplicationProvider.getApplicationContext()), appState,
+        drive,
+        settings,
+        favorites,
+        SyncMerger(),
+        { now },
+        SyncScheduler(ApplicationProvider.getApplicationContext()),
+        appState,
     )
 
     private fun putRemote(time: Long, doc: SyncDocument) {
@@ -66,7 +79,10 @@ class DriveSyncRepositoryTest {
 
     @Test fun `conflict merges newer remote records and settings`() = runTest {
         val remoteSettings = SyncedSettings.from(AppSettings(themeMode = ThemeMode.DARK)).copy(updatedAt = 50)
-        putRemote(500, SyncDocument(SYNC_FORMAT_VERSION, listOf(FavoriteApp("a", "p.a", 0, 20, deleted = true), FavoriteApp("b", "p.b", 0, 20)), remoteSettings))
+        putRemote(
+            500,
+            SyncDocument(SYNC_FORMAT_VERSION, listOf(FavoriteApp("a", "p.a", 0, 20, deleted = true), FavoriteApp("b", "p.b", 0, 20)), remoteSettings),
+        )
         repo.syncNow()
         assertThat(records.value.filterNot { it.deleted }.map { it.id }).containsExactly("b")
         assertThat(settingsState.value.themeMode).isEqualTo(ThemeMode.DARK)
@@ -76,7 +92,10 @@ class DriveSyncRepositoryTest {
         listOf(100L, 200L, 300L, 400L, 500L).forEach { putRemote(it, SyncDocument(SYNC_FORMAT_VERSION, emptyList(), SyncedSettings.from(AppSettings()))) }
         repo.syncNow()
         assertThat(drive.files.values.map { it.first }).containsExactly(
-            SyncCodec.fileName(300), SyncCodec.fileName(400), SyncCodec.fileName(500), SyncCodec.fileName(1_000),
+            SyncCodec.fileName(300),
+            SyncCodec.fileName(400),
+            SyncCodec.fileName(500),
+            SyncCodec.fileName(1_000),
         )
     }
 

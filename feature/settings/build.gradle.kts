@@ -4,6 +4,7 @@ plugins {
     id("ozcar.android.compose")
     id("ozcar.hilt")
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.roborazzi)
 }
 
 android {
@@ -28,5 +29,6 @@ dependencies {
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
     testImplementation(libs.roborazzi.junit)
+    testImplementation(libs.roborazzi.atf)
     debugImplementation(libs.compose.ui.test.manifest)
 }
