@@ -27,7 +27,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       # ذاكرة Gradle المؤقتة
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       # البناء
       - name: Build debug APK
         run: ./gradlew :app:assembleFullDebug --stacktrace
@@ -65,7 +65,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       # قاعدة بيانات الثغرات تُحفظ بين التشغيلات فلا تُنزّل كاملة كل مرة
       - uses: actions/cache@v4
         with:
@@ -92,7 +92,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       # KVM لتسريع المحاكي
       - name: Enable KVM
         run: |
