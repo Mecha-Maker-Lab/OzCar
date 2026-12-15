@@ -55,6 +55,12 @@ sequenceDiagram
 `RootDaemon` بـ `app_process` تحت `su`، وتسلّم Binder الخاص بها للتطبيق عبر `RootBinderProvider` (غير مُصدَّر،
 يقبل uid 0 فقط). كل استدعاء AIDL يتحقق أن المتصل هو uid التطبيق. العملية تموت مع التطبيق (موت الـ token أو EOF).
 
+### البديل بلا root: Shizuku
+إن لم يتوفر root، يطلب `RootClient` إذن Shizuku ثم يشغّل `ShizukuEntry` (نفس `RootService`) عبر
+`Shizuku.bindUserService`، فتعمل بصلاحية shell (ADB). الفروق في `Displays.flags()`: لا شاشة آمنة (FLAG_SECURE)
+فتظهر التطبيقات المحمية سوداء، والشاشة الموثوقة من Android 13 فقط. تعديل تفضيلات Android Auto يحتاج root فيفشل
+بأمان ويُرشد المستخدم للتفعيل اليدوي. المجال يعرف المصدر عبر `RootGateway.mode` (`AccessMode.ROOT` / `SHIZUKU`).
+
 ### اللمس
 مكتبة السيارة لا تعطي أحداث لمس خام. `TouchTranslator` يحوّل الإيماءات إلى إصبع افتراضي يبدأ من آخر نقرة
 (أو المنتصف)، ويرفعه بعد 120ms من التوقف. القرص يُحاكى بإصبعين.

@@ -20,6 +20,7 @@ The in-app "Open-source licenses" screen lists every shipped library.
 | Firebase Crashlytics and Analytics (BOM) | 35.3.0 | Apache 2.0 / Firebase Terms of Service |
 | IBM Plex Sans Arabic, IBM Plex Mono (fonts, © IBM Corp.) | 1.x | SIL Open Font License 1.1 |
 | Material Symbols Rounded (icons, © Google) | — | Apache 2.0 |
+| Shizuku API + provider (RikkaApps) | 13.1.5 | MIT |
 
 ## Development and testing only — للتطوير والاختبار فقط
 

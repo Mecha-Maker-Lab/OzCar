@@ -14,9 +14,9 @@
     <string name="car_starting">جارٍ فتح التطبيق…</string>
     <string name="car_app_stopped">توقف التطبيق عن الاستجابة.</string>
     <string name="car_stream_lost">انقطع البث.</string>
-    <string name="car_error_root_unavailable">صلاحية root غير متوفرة على هذا الهاتف.</string>
-    <string name="car_error_root_denied">رُفضت صلاحية root. يلزم السماح لـ OzCar في مدير root.</string>
-    <string name="car_error_daemon">توقفت خدمة root. اضغط إعادة التشغيل.</string>
+    <string name="car_error_root_unavailable">لا يوجد root ولا Shizuku يعمل. شغّل Shizuku على الهاتف ثم أعد المحاولة.</string>
+    <string name="car_error_root_denied">رُفضت الصلاحية. اسمح لـ OzCar في Shizuku أو مدير root.</string>
+    <string name="car_error_daemon">توقفت خدمة التحكم. اضغط إعادة التشغيل.</string>
     <string name="car_error_display">تعذّر إنشاء شاشة السيارة.</string>
     <string name="car_error_launch">تعذّر فتح التطبيق.</string>
     <string name="car_error_not_installed">هذا التطبيق لم يعد مثبتًا.</string>

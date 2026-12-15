@@ -14,9 +14,9 @@
     <string name="car_starting">Opening the app…</string>
     <string name="car_app_stopped">The app stopped responding.</string>
     <string name="car_stream_lost">The stream was interrupted.</string>
-    <string name="car_error_root_unavailable">Root is not available on this phone.</string>
-    <string name="car_error_root_denied">Root access was denied. Allow OzCar in your root manager.</string>
-    <string name="car_error_daemon">The root service stopped. Tap Restart.</string>
+    <string name="car_error_root_unavailable">No root and Shizuku is not running. Start Shizuku on the phone and try again.</string>
+    <string name="car_error_root_denied">Access was denied. Allow OzCar in Shizuku or your root manager.</string>
+    <string name="car_error_daemon">The control service stopped. Tap Restart.</string>
     <string name="car_error_display">Could not create the car display.</string>
     <string name="car_error_launch">Could not open the app.</string>
     <string name="car_error_not_installed">This app is no longer installed.</string>

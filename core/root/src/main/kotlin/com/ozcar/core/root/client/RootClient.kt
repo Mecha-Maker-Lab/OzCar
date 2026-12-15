@@ -9,6 +9,7 @@ import android.view.MotionEvent
 import android.view.Surface
 import com.ozcar.core.domain.di.IoDispatcher
 import com.ozcar.core.domain.di.MainDispatcher
+import com.ozcar.core.domain.model.AccessMode
 import com.ozcar.core.domain.model.DisplaySpec
 import com.ozcar.core.domain.model.RootState
 import com.ozcar.core.domain.repository.RootGateway
@@ -32,18 +33,21 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * تنفيذ [RootGateway]: يشغّل عملية الجذر عند الحاجة ويمرر الأوامر إليها عبر Binder.
+ * تنفيذ [RootGateway]: يشغّل العملية المميّزة (root أو Shizuku) عند الحاجة ويمرر الأوامر إليها عبر Binder.
  * كل استدعاء Binder يتم خارج الخيط الرئيسي، وكل استثناء يتحول إلى [AppError].
  */
 @Singleton
 class RootClient @Inject constructor(
     @ApplicationContext private val context: Context,
     private val su: SuLauncher,
+    private val shizuku: ShizukuLauncher,
     @IoDispatcher private val io: CoroutineDispatcher,
     @MainDispatcher private val main: CoroutineDispatcher,
 ) : RootGateway {
     private val _state = MutableStateFlow(RootState.UNKNOWN)
     override val state: Flow<RootState> = _state.asStateFlow()
+    private val _mode = MutableStateFlow<AccessMode?>(null)
+    override val mode: Flow<AccessMode?> = _mode.asStateFlow()
     private val startLock = Mutex()
 
     override suspend fun ensureRunning(): Outcome<Unit> = withContext(io) {
@@ -53,26 +57,47 @@ class RootClient @Inject constructor(
                 return@withLock Outcome.Success(Unit)
             }
             _state.value = RootState.CHECKING
-            when (su.requestGrant()) {
-                SuLauncher.Grant.MISSING -> return@withLock fail(RootState.UNAVAILABLE, AppError.RootUnavailable)
-                SuLauncher.Grant.DENIED -> return@withLock fail(RootState.DENIED, AppError.RootDenied)
-                SuLauncher.Grant.GRANTED -> Unit
-            }
             RootConnection.clear()
-            if (!su.startDaemon(context)) return@withLock fail(RootState.DENIED, AppError.RootDaemonLost)
-            val attached = withTimeoutOrNull(ATTACH_TIMEOUT_MS) { RootConnection.service.filterNotNull().first() }
-            if (attached == null) {
-                su.stop()
-                fail(RootState.GRANTED, AppError.RootDaemonLost)
-            } else {
-                _state.value = RootState.GRANTED
-                Outcome.Success(Unit)
+            // root أولًا (يعرض التطبيقات المحمية)، ثم Shizuku كبديل بلا root
+            val rootGrant = su.requestGrant()
+            if (rootGrant == SuLauncher.Grant.GRANTED) {
+                if (!su.startDaemon(context)) return@withLock fail(RootState.DENIED, AppError.RootDaemonLost)
+                return@withLock awaitAttach(AccessMode.ROOT) { su.stop() }
             }
+            when (shizuku.status()) {
+                ShizukuLauncher.Status.NOT_RUNNING -> return@withLock if (rootGrant == SuLauncher.Grant.DENIED) {
+                    fail(RootState.DENIED, AppError.RootDenied)
+                } else {
+                    fail(RootState.UNAVAILABLE, AppError.RootUnavailable)
+                }
+
+                ShizukuLauncher.Status.NEEDS_PERMISSION -> if (!withContext(main) { shizuku.requestPermission() }) {
+                    return@withLock fail(RootState.DENIED, AppError.RootDenied)
+                }
+
+                ShizukuLauncher.Status.READY -> Unit
+            }
+            if (!shizuku.start(context)) return@withLock fail(RootState.DENIED, AppError.RootDaemonLost)
+            awaitAttach(AccessMode.SHIZUKU) { shizuku.stop() }
+        }
+    }
+
+    /** ينتظر وصول الـ Binder من العملية المميّزة، أو يوقفها عند انتهاء المهلة. */
+    private suspend fun awaitAttach(mode: AccessMode, stop: () -> Unit): Outcome<Unit> {
+        val attached = withTimeoutOrNull(ATTACH_TIMEOUT_MS) { RootConnection.service.filterNotNull().first() }
+        return if (attached == null) {
+            stop()
+            fail(RootState.GRANTED, AppError.RootDaemonLost)
+        } else {
+            _mode.value = mode
+            _state.value = RootState.GRANTED
+            Outcome.Success(Unit)
         }
     }
 
     private fun fail(state: RootState, error: AppError): Outcome<Nothing> {
         _state.value = state
+        _mode.value = null
         return Outcome.Failure(error)
     }
 

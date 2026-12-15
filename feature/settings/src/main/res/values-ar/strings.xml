@@ -19,8 +19,8 @@
     <string name="home_error_title">تعذّر تحميل المفضلة</string>
     <string name="home_error_message">إعادة المحاولة ممكنة، والقائمة محفوظة على الهاتف.</string>
     <string name="home_loading">جارٍ تحميل المفضلة</string>
-    <string name="home_root_card_title">صلاحية root مطلوبة</string>
-    <string name="home_root_card_message">يستخدم OzCar صلاحية root لعرض التطبيقات على شاشة السيارة. منحها مرة واحدة من الإعدادات.</string>
+    <string name="home_root_card_title">صلاحية التحكم مطلوبة</string>
+    <string name="home_root_card_message">يحتاج OzCar صلاحية root أو تطبيق Shizuku لعرض التطبيقات على شاشة السيارة. فعّلها مرة واحدة من الإعدادات.</string>
     <string name="home_open_setup">فتح الإعداد</string>
     <string name="home_oz_description">الروبوت أوز</string>
 
@@ -44,15 +44,15 @@
     <string name="section_data">بياناتك</string>
     <string name="section_about">حول التطبيق</string>
 
-    <string name="root_status">صلاحية root</string>
-    <string name="root_granted">ممنوحة</string>
-    <string name="root_denied">مرفوضة. افتح Magisk أو KernelSU أو APatch واسمح لـ OzCar، ثم اضغط «منح root» مرة أخرى.</string>
-    <string name="root_unavailable">لم يستجب root. إن كنت تستخدم KernelSU أو APatch ففعّل OzCar من تبويب Superuser فيه، ثم اضغط «منح root».</string>
+    <string name="root_status">صلاحية التحكم</string>
+    <string name="root_granted">ممنوحة عبر root</string>
+    <string name="root_denied">مرفوضة. اسمح لـ OzCar من نافذة Shizuku أو من مدير root، ثم اضغط «منح الصلاحية» مرة أخرى.</string>
+    <string name="root_unavailable">لا يوجد root ولا Shizuku يعمل. ثبّت Shizuku وشغّله عبر Wireless debugging، ثم اضغط «منح الصلاحية».</string>
     <string name="root_unknown">لم يُفحص بعد</string>
     <string name="root_checking">جارٍ الفحص…</string>
-    <string name="root_grant">منح root</string>
+    <string name="root_grant">منح الصلاحية</string>
     <string name="aa_dev_title">إعدادات مطوّر Android Auto</string>
-    <string name="aa_dev_message">تفعيل وضع المطوّر و"مصادر غير معروفة" في Android Auto باستخدام root.</string>
+    <string name="aa_dev_message">تفعيل وضع المطوّر و"مصادر غير معروفة" في Android Auto تلقائيًا (يتطلب root).</string>
     <string name="aa_dev_action">تفعيل تلقائي</string>
     <string name="aa_dev_done">تم التفعيل. سيُعاد تشغيل Android Auto.</string>
     <string name="aa_dev_manual">تعذّر التفعيل التلقائي. في إعدادات Android Auto: الضغط على "الإصدار" 10 مرات، ثم فتح إعدادات المطوّر وتفعيل "مصادر غير معروفة".</string>
@@ -155,4 +155,7 @@
         <item quantity="many">منذ %1$s ساعة</item>
         <item quantity="other">منذ %1$s ساعة</item>
     </plurals>
+    <string name="root_granted_shizuku">ممنوحة عبر Shizuku</string>
+    <string name="shizuku_open">فتح Shizuku</string>
+    <string name="shizuku_note">عبر Shizuku: التطبيقات المحمية (مثل Netflix والبنوك) تظهر سوداء، وفعّل إعدادات مطوّر Android Auto يدويًا. بعد كل إعادة تشغيل للجوال شغّل Shizuku من جديد.</string>
 </resources>

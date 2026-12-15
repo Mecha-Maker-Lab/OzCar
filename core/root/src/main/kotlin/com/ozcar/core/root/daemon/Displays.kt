@@ -6,6 +6,7 @@ import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
 import android.hardware.display.VirtualDisplayConfig
 import android.os.Build
+import android.os.Process
 import android.view.Surface
 import androidx.annotation.RequiresApi
 import java.util.concurrent.ConcurrentHashMap
@@ -66,9 +67,17 @@ internal class Displays {
         return runCatching { method.invoke(displayManager, *args) as? VirtualDisplay }.getOrNull()
     }
 
+    /**
+     * مع root: شاشة آمنة (تعرض FLAG_SECURE) وموثوقة من Android 11.
+     * مع Shizuku (صلاحية shell): لا يُسمح بالشاشة الآمنة، والموثوقة متاحة من Android 13 فقط
+     * (نفس ما يفعله scrcpy)، فتظهر التطبيقات المحمية سوداء.
+     */
     private fun flags(): Int {
-        var f = FLAG_PUBLIC or FLAG_SECURE or FLAG_OWN_CONTENT_ONLY or FLAG_SUPPORTS_TOUCH
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) f = f or FLAG_TRUSTED or FLAG_OWN_DISPLAY_GROUP
+        val root = Process.myUid() == Process.ROOT_UID
+        var f = FLAG_PUBLIC or FLAG_OWN_CONTENT_ONLY or FLAG_SUPPORTS_TOUCH
+        if (root) f = f or FLAG_SECURE
+        val trustedFrom = if (root) Build.VERSION_CODES.R else Build.VERSION_CODES.TIRAMISU
+        if (Build.VERSION.SDK_INT >= trustedFrom) f = f or FLAG_TRUSTED or FLAG_OWN_DISPLAY_GROUP
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) f = f or FLAG_ALWAYS_UNLOCKED or FLAG_TOUCH_FEEDBACK_DISABLED
         return f
     }

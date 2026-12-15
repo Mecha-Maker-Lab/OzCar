@@ -19,9 +19,11 @@ internal object SystemContext {
 
     val base: Context by lazy {
         val activityThread = Class.forName("android.app.ActivityThread")
-        val ctor = activityThread.getDeclaredConstructor().apply { isAccessible = true }
-        val thread = ctor.newInstance()
-        activityThread.getDeclaredField("sCurrentActivityThread").apply { isAccessible = true }.set(null, thread)
+        // داخل عملية Shizuku يوجد ActivityThread جاهز: نستخدمه بدل إنشاء آخر يستبدله
+        val existing = runCatching { activityThread.getMethod("currentActivityThread").invoke(null) }.getOrNull()
+        val thread = existing ?: activityThread.getDeclaredConstructor().apply { isAccessible = true }.newInstance().also {
+            activityThread.getDeclaredField("sCurrentActivityThread").apply { isAccessible = true }.set(null, it)
+        }
         val getSystemContext = activityThread.getDeclaredMethod("getSystemContext").apply { isAccessible = true }
         getSystemContext.invoke(thread) as Context
     }

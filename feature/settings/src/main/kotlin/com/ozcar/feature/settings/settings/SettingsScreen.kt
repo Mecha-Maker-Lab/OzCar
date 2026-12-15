@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ozcar.core.domain.model.AccessMode
 import com.ozcar.core.domain.model.AppLanguage
 import com.ozcar.core.domain.model.DarkStyle
 import com.ozcar.core.domain.model.InputMethod
@@ -154,20 +155,34 @@ private fun CarSetupSection(state: SettingsUiState, onEvent: (SettingsEvent) -> 
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.root_status), style = MaterialTheme.typography.titleMedium, color = c.ink)
                 val (text, color) = when (state.rootState) {
-                    RootState.GRANTED -> R.string.root_granted to c.success
+                    RootState.GRANTED ->
+                        (if (state.accessMode == AccessMode.SHIZUKU) R.string.root_granted_shizuku else R.string.root_granted) to c.success
+
                     RootState.DENIED -> R.string.root_denied to c.error
+
                     RootState.UNAVAILABLE -> R.string.root_unavailable to c.error
+
                     RootState.CHECKING -> R.string.root_checking to c.inkMuted
+
                     RootState.UNKNOWN -> R.string.root_unknown to c.inkMuted
                 }
                 ResultLine(stringResource(text), color)
             }
+        }
+        if (state.accessMode == AccessMode.SHIZUKU) {
+            Spacer(Modifier.size(Spacing.sm))
+            Text(stringResource(R.string.shizuku_note), style = MaterialTheme.typography.bodyMedium, color = c.inkMuted)
         }
         if (state.rootState != RootState.GRANTED) {
             Spacer(Modifier.size(Spacing.sm))
             PillButton(stringResource(R.string.root_grant), {
                 onEvent(SettingsEvent.GrantRoot)
             }, enabled = state.rootState != RootState.CHECKING, icon = DsR.drawable.ic_lock_open)
+            if (state.rootState == RootState.UNAVAILABLE || state.rootState == RootState.DENIED) {
+                val context = LocalContext.current
+                Spacer(Modifier.size(Spacing.sm))
+                PillButton(stringResource(R.string.shizuku_open), { openShizuku(context) }, icon = DsR.drawable.ic_lock_open)
+            }
         }
     }
     Spacer(Modifier.size(Spacing.md))
@@ -455,3 +470,15 @@ private fun AboutSection(host: SettingsHost) {
         }, onDismiss = { gate = false })
     }
 }
+
+/** يفتح تطبيق Shizuku إن كان مثبّتًا، وإلا صفحته في المتجر لتثبيته. */
+private fun openShizuku(context: android.content.Context) {
+    val launch = context.packageManager.getLaunchIntentForPackage(SHIZUKU_PACKAGE)
+    val intent = launch ?: android.content.Intent(
+        android.content.Intent.ACTION_VIEW,
+        android.net.Uri.parse("https://play.google.com/store/apps/details?id=$SHIZUKU_PACKAGE"),
+    )
+    runCatching { context.startActivity(intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
+private const val SHIZUKU_PACKAGE = "moe.shizuku.privileged.api"

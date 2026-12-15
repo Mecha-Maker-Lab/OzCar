@@ -1,5 +1,6 @@
 package com.ozcar.core.domain.repository
 
+import com.ozcar.core.domain.model.AccessMode
 import com.ozcar.core.domain.model.AppSettings
 import com.ozcar.core.domain.model.DisplaySpec
 import com.ozcar.core.domain.model.FavoriteApp
@@ -8,6 +9,7 @@ import com.ozcar.core.domain.model.RootState
 import com.ozcar.core.domain.result.Outcome
 import com.ozcar.core.domain.touch.TouchCommand
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
 /** مخزن الإعدادات (DataStore في طبقة البيانات). */
 interface SettingsRepository {
@@ -37,11 +39,14 @@ interface InstalledAppsRepository {
 }
 
 /**
- * بوابة عمليات root: كل ما يحتاج صلاحية الجذر يمر من هنا.
+ * بوابة العمليات المميّزة: كل ما يحتاج صلاحية root أو Shizuku يمر من هنا.
  * التطبيق في طبقة البيانات/الجذر عبر عملية منفصلة تعمل بـ app_process.
  */
 interface RootGateway {
     val state: Flow<RootState>
+
+    /** مصدر الصلاحية الحالي، أو null قبل منحها. */
+    val mode: Flow<AccessMode?> get() = flowOf(null)
 
     /** يطلب الصلاحية ويشغّل عملية الجذر إن لم تكن تعمل. */
     suspend fun ensureRunning(): Outcome<Unit>

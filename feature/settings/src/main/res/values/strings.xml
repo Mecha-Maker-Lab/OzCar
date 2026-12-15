@@ -20,8 +20,8 @@
     <string name="home_error_title">Favorites could not load</string>
     <string name="home_error_message">Try again. Your list is safe on this phone.</string>
     <string name="home_loading">Loading favorites</string>
-    <string name="home_root_card_title">Root access needed</string>
-    <string name="home_root_card_message">OzCar uses root to show apps on the car screen. Grant it once from Settings.</string>
+    <string name="home_root_card_title">Control access needed</string>
+    <string name="home_root_card_message">OzCar needs root or the Shizuku app to show apps on the car screen. Set it up once from Settings.</string>
     <string name="home_open_setup">Open setup</string>
     <string name="home_oz_description">Oz the robot</string>
 
@@ -47,15 +47,15 @@
     <string name="section_data">Your data</string>
     <string name="section_about">About</string>
 
-    <string name="root_status">Root access</string>
-    <string name="root_granted">Granted</string>
-    <string name="root_denied">Denied. Open Magisk, KernelSU or APatch, allow OzCar, then tap “Grant root” again.</string>
-    <string name="root_unavailable">Root did not respond. On KernelSU or APatch, enable OzCar in its Superuser tab, then tap “Grant root”.</string>
+    <string name="root_status">Control access</string>
+    <string name="root_granted">Granted via root</string>
+    <string name="root_denied">Denied. Allow OzCar in the Shizuku prompt or your root manager, then tap “Grant access” again.</string>
+    <string name="root_unavailable">No root and Shizuku is not running. Install Shizuku, start it with Wireless debugging, then tap “Grant access”.</string>
     <string name="root_unknown">Not checked yet</string>
     <string name="root_checking">Checking…</string>
-    <string name="root_grant">Grant root</string>
+    <string name="root_grant">Grant access</string>
     <string name="aa_dev_title">Android Auto developer settings</string>
-    <string name="aa_dev_message">Turns on developer mode and Unknown sources in Android Auto using root.</string>
+    <string name="aa_dev_message">Turns on developer mode and Unknown sources in Android Auto automatically (needs root).</string>
     <string name="aa_dev_action">Enable automatically</string>
     <string name="aa_dev_done">Enabled. Android Auto will restart.</string>
     <string name="aa_dev_manual">Could not enable automatically. In Android Auto settings, tap Version 10 times, then open Developer settings and turn on Unknown sources.</string>
@@ -146,4 +146,7 @@
         <item quantity="one">%1$s hour ago</item>
         <item quantity="other">%1$s hours ago</item>
     </plurals>
+    <string name="root_granted_shizuku">Granted via Shizuku</string>
+    <string name="shizuku_open">Open Shizuku</string>
+    <string name="shizuku_note">With Shizuku: protected apps (like Netflix and banking) show black, and Android Auto developer settings must be turned on manually. Start Shizuku again after every phone restart.</string>
 </resources>

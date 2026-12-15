@@ -47,6 +47,12 @@ data class AppSettings(
 /** حالة صلاحية root على الهاتف. */
 enum class RootState { UNKNOWN, CHECKING, GRANTED, DENIED, UNAVAILABLE }
 
+/**
+ * مصدر الصلاحية الفعلي: root كامل، أو Shizuku (صلاحية ADB بلا root).
+ * مع Shizuku لا تُعرض التطبيقات المحمية (FLAG_SECURE) ولا تُفعَّل إعدادات مطوّر Android Auto تلقائيًا.
+ */
+enum class AccessMode { ROOT, SHIZUKU }
+
 /** أبعاد سطح شاشة السيارة كما يرسلها Android Auto. */
 data class SurfaceSpec(val width: Int, val height: Int, val dpi: Int)
 

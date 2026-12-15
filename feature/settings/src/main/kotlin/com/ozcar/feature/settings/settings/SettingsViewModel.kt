@@ -2,6 +2,7 @@ package com.ozcar.feature.settings.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ozcar.core.domain.model.AccessMode
 import com.ozcar.core.domain.model.AppLanguage
 import com.ozcar.core.domain.model.AppSettings
 import com.ozcar.core.domain.model.AppState
@@ -46,6 +47,7 @@ data class SettingsUiState(
     val settings: AppSettings = AppSettings(),
     val appState: AppState = AppState(),
     val rootState: RootState = RootState.UNKNOWN,
+    val accessMode: AccessMode? = null,
     val transient: SettingsTransient = SettingsTransient(),
     val now: Long = 0L,
 ) {
@@ -87,8 +89,8 @@ class SettingsViewModel @Inject constructor(
     private val transient = MutableStateFlow(SettingsTransient())
 
     val state: StateFlow<SettingsUiState> =
-        combine(settingsRepo.settings, appStateRepo.state, root.state, transient) { s, a, r, t ->
-            SettingsUiState(s, a, r, t, clock.nowUtcMillis())
+        combine(settingsRepo.settings, appStateRepo.state, root.state, root.mode, transient) { s, a, r, m, t ->
+            SettingsUiState(s, a, r, m, t, clock.nowUtcMillis())
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), SettingsUiState())
 
     fun onEvent(event: SettingsEvent) {
