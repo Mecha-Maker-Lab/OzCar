@@ -50,7 +50,14 @@ allprojects {
     configure<org.owasp.dependencycheck.gradle.extension.DependencyCheckExtension> {
         failBuildOnCVSS = 7f
         formats = listOf("HTML", "SARIF")
-        nvd.apiKey = System.getenv("NVD_API_KEY")
+        val nvdKey = System.getenv("NVD_API_KEY").orEmpty()
+        if (nvdKey.isNotBlank()) {
+            nvd.apiKey = nvdKey
+        } else {
+            // بلا مفتاح يسمح NVD بخمسة طلبات كل 30 ثانية: نبطئ الطلبات كي لا نُرفض (429)
+            nvd.delay = 16000
+            nvd.maxRetryCount = 20
+        }
         analyzers.assemblyEnabled = false
         scanConfigurations = listOf("releaseRuntimeClasspath", "fullReleaseRuntimeClasspath", "runtimeClasspath")
     }
