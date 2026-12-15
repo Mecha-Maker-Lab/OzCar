@@ -1,0 +1,71 @@
+package com.ozcar.core.domain.repository
+
+import com.ozcar.core.domain.model.AppSettings
+import com.ozcar.core.domain.model.DisplaySpec
+import com.ozcar.core.domain.model.FavoriteApp
+import com.ozcar.core.domain.model.InstalledApp
+import com.ozcar.core.domain.model.RootState
+import com.ozcar.core.domain.result.Outcome
+import com.ozcar.core.domain.touch.TouchCommand
+import kotlinx.coroutines.flow.Flow
+
+/** مخزن الإعدادات (DataStore في طبقة البيانات). */
+interface SettingsRepository {
+    val settings: Flow<AppSettings>
+    suspend fun update(transform: (AppSettings) -> AppSettings): Outcome<Unit>
+    suspend fun clear(): Outcome<Unit>
+}
+
+/** مخزن المفضلة، مع سجلات الحذف الناعم للمزامنة. */
+interface FavoritesRepository {
+    /** المفضلة الظاهرة (بلا المحذوفة) مرتبة حسب الموضع. */
+    val favorites: Flow<List<FavoriteApp>>
+
+    /** كل السجلات بما فيها المحذوفة (للمزامنة). */
+    suspend fun allRecords(): List<FavoriteApp>
+
+    /** يستبدل كل السجلات دفعة واحدة (كتابة ذرية). */
+    suspend fun replaceAll(records: List<FavoriteApp>): Outcome<Unit>
+
+    suspend fun clear(): Outcome<Unit>
+}
+
+/** التطبيقات المثبتة القابلة للتشغيل. */
+interface InstalledAppsRepository {
+    suspend fun launchableApps(): List<InstalledApp>
+    suspend fun isInstalled(packageName: String): Boolean
+}
+
+/**
+ * بوابة عمليات root: كل ما يحتاج صلاحية الجذر يمر من هنا.
+ * التطبيق في طبقة البيانات/الجذر عبر عملية منفصلة تعمل بـ app_process.
+ */
+interface RootGateway {
+    val state: Flow<RootState>
+
+    /** يطلب الصلاحية ويشغّل عملية الجذر إن لم تكن تعمل. */
+    suspend fun ensureRunning(): Outcome<Unit>
+
+    /** ينشئ شاشة افتراضية آمنة تعرض على السطح المعطى (يُمرَّر من طبقة السيارة كـ Any لتبقى الطبقة خالصة). */
+    suspend fun createDisplay(surface: Any, spec: DisplaySpec, imeOnDisplay: Boolean): Outcome<Int>
+
+    suspend fun releaseDisplay(displayId: Int): Outcome<Unit>
+
+    suspend fun launch(packageName: String, displayId: Int): Outcome<Unit>
+
+    suspend fun inject(displayId: Int, command: TouchCommand): Outcome<Unit>
+
+    /** ينقل مهمة التطبيق إلى الشاشة الرئيسية للهاتف. */
+    suspend fun moveToPhone(packageName: String, displayId: Int): Outcome<Unit>
+
+    suspend fun isProcessAlive(packageName: String): Boolean
+
+    /** يلصق نصًا في الحقل المركّز على الشاشة (للإدخال الصوتي ولوحة مفاتيح السيارة). */
+    suspend fun pasteText(displayId: Int, text: String): Outcome<Unit>
+
+    /** يفعّل إعدادات مطوّر Android Auto و"مصادر غير معروفة". */
+    suspend fun enableAndroidAutoDeveloperSettings(): Outcome<Unit>
+
+    /** يستثني التطبيق من تحسين البطارية ومن قتل الخلفية (One UI). */
+    suspend fun exemptFromBatteryOptimization(packageName: String): Outcome<Unit>
+}

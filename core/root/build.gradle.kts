@@ -1,0 +1,17 @@
+// وحدة الجذر: عملية تعمل بصلاحية root عبر app_process، وعميل يتواصل معها عبر Binder
+plugins {
+    id("ozcar.android.library")
+    id("ozcar.hilt")
+}
+
+android {
+    namespace = "com.ozcar.core.root"
+    buildFeatures { aidl = true }
+    defaultConfig { consumerProguardFiles("consumer-rules.pro") }
+}
+
+dependencies {
+    implementation(project(":core:domain"))
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.core.ktx)
+}

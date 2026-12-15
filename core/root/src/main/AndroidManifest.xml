@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- نقطة استلام Binder من عملية الجذر. غير مُصدَّر: لا تصل إليه إلا عملية root نفسها. -->
+        <provider
+            android:name="com.ozcar.core.root.client.RootBinderProvider"
+            android:authorities="${applicationId}.rootbridge"
+            android:exported="false" />
+    </application>
+</manifest>

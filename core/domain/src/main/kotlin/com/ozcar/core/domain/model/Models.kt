@@ -1,0 +1,66 @@
+package com.ozcar.core.domain.model
+
+/**
+ * تطبيق مفضّل يظهر في شبكة شاشة السيارة.
+ * [id] معرّف UUID ثابت للمزامنة، و[updatedAt] بالتوقيت العالمي UTC (ملي ثانية)،
+ * و[deleted] علامة حذف ناعم (tombstone) تبقى حتى تراها كل الأجهزة.
+ */
+data class FavoriteApp(
+    val id: String,
+    val packageName: String,
+    val position: Int,
+    val updatedAt: Long,
+    val deleted: Boolean = false,
+)
+
+/** تطبيق مثبّت على الهاتف ويمكن تشغيله. */
+data class InstalledApp(
+    val packageName: String,
+    val label: String,
+)
+
+/** لغة الواجهة؛ العربية افتراضيًا عند أول تشغيل. */
+enum class AppLanguage(val tag: String) { ARABIC("ar"), ENGLISH("en") }
+
+/** مظهر الهاتف: يتبع النظام افتراضيًا. */
+enum class ThemeMode { SYSTEM, LIGHT, DARK }
+
+/** نمط الوضع الداكن: أسود خالص افتراضيًا. */
+enum class DarkStyle { PURE_BLACK, SOFT_BLACK }
+
+/** طرق إدخال النص في التطبيق المفتوح على شاشة السيارة. */
+enum class InputMethod {
+    /** (A) لوحة مفاتيح على شاشة السيارة. */
+    CAR_KEYBOARD,
+
+    /** (B) لوحة مفاتيح الهاتف. */
+    PHONE_KEYBOARD,
+
+    /** (C) الإدخال الصوتي. */
+    VOICE,
+}
+
+/** إعدادات المستخدم كاملة. */
+data class AppSettings(
+    val language: AppLanguage = AppLanguage.ARABIC,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val darkStyle: DarkStyle = DarkStyle.PURE_BLACK,
+    val inputMethods: Set<InputMethod> = setOf(InputMethod.PHONE_KEYBOARD),
+    val debugOverlay: Boolean = false,
+    val syncEnabled: Boolean = false,
+    val lastSyncAt: Long? = null,
+    val welcomeSeen: Boolean = false,
+    val settingsUpdatedAt: Long = 0L,
+)
+
+/** حالة صلاحية root على الهاتف. */
+enum class RootState { UNKNOWN, CHECKING, GRANTED, DENIED, UNAVAILABLE }
+
+/** أبعاد سطح شاشة السيارة كما يرسلها Android Auto. */
+data class SurfaceSpec(val width: Int, val height: Int, val dpi: Int)
+
+/** مواصفات الشاشة الافتراضية التي ننشئها فوق سطح السيارة. */
+data class DisplaySpec(val width: Int, val height: Int, val dpi: Int, val fps: Int)
+
+/** معلومات طبقة التصحيح (FPS والدقة ومعرّف الشاشة). */
+data class DebugInfo(val displayId: Int, val width: Int, val height: Int, val fps: Float)
