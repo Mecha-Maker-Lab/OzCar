@@ -64,3 +64,25 @@ data class DisplaySpec(val width: Int, val height: Int, val dpi: Int, val fps: I
 
 /** معلومات طبقة التصحيح (FPS والدقة ومعرّف الشاشة). */
 data class DebugInfo(val displayId: Int, val width: Int, val height: Int, val fps: Float)
+
+/** حالة التطبيق المحلية (لا تُزامن): عدّاد الجلسات، مكافأة الإعلانات، الأعطال المتتالية عند البدء. */
+data class AppState(
+    val sessionCount: Int = 0,
+    val adFreeUntil: Long = 0L,
+    val consecutiveStartupCrashes: Int = 0,
+    val pendingCrashReport: Boolean = false,
+    val syncError: SyncErrorKind? = null,
+)
+
+/** آخر خطأ مزامنة يُعرض في الإعدادات مع زر تصحيح. */
+enum class SyncErrorKind { OFFLINE, AUTH_REVOKED, STORAGE_FULL, UPDATE_REQUIRED, OTHER }
+
+/** سجل عطل محلي: بيانات تقنية فقط، ولا أي نص كتبه المستخدم. */
+data class CrashRecord(
+    val timeUtc: Long,
+    val appVersion: String,
+    val device: String,
+    val apiLevel: Int,
+    val lastScreens: List<String>,
+    val stackTrace: String,
+)

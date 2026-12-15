@@ -69,3 +69,30 @@ interface RootGateway {
     /** يستثني التطبيق من تحسين البطارية ومن قتل الخلفية (One UI). */
     suspend fun exemptFromBatteryOptimization(packageName: String): Outcome<Unit>
 }
+
+/** حالة التطبيق المحلية. */
+interface AppStateRepository {
+    val state: Flow<com.ozcar.core.domain.model.AppState>
+    suspend fun update(transform: (com.ozcar.core.domain.model.AppState) -> com.ozcar.core.domain.model.AppState)
+}
+
+/** سجل الأعطال المحلي (آخر 5 أعطال). */
+interface CrashLogRepository {
+    fun recordScreen(name: String)
+    fun record(throwable: Throwable)
+    suspend fun all(): List<com.ozcar.core.domain.model.CrashRecord>
+    suspend fun asText(): String
+    suspend fun clear()
+}
+
+/** المزامنة الاختيارية مع Google Drive الخاص بالمستخدم. */
+interface SyncRepository {
+    /** مزامنة كاملة: تنزيل، دمج، حفظ محلي، رفع. */
+    suspend fun syncNow(): Outcome<Unit>
+
+    /** يحذف كل ملفات OzCar من مجلد التطبيق المخفي في Drive. */
+    suspend fun deleteRemote(): Outcome<Unit>
+
+    /** يجدول مزامنة مؤجلة قليلًا بعد كل تغيير (مع شرط الشبكة). */
+    fun scheduleDebounced()
+}
