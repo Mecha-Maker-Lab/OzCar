@@ -15,5 +15,6 @@ interface IOzRootService {
     boolean isProcessAlive(String packageName);
     boolean enableAndroidAutoDeveloperSettings();
     boolean exemptFromBatteryOptimization(String packageName);
+    boolean grantOverlayPermission(String packageName);
     void shutdown();
 }

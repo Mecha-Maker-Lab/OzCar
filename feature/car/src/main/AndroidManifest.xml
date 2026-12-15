@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- قوالب الملاحة تعطي التطبيق سطح رسم حرًا على شاشة السيارة (أساس العرض غير الرسمي في نسخة full) -->
+    <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
+    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
+    <!-- خدمة أمامية تمنع One UI من قتل البث أثناء القيادة -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- الإدخال الصوتي (اختياري، يُطلب من الإعدادات عند تفعيله فقط) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- طبقة التصحيح على شاشة السيارة (تُمنح عبر root عند تفعيلها فقط) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <application>
+        <!-- مُصدَّرة لأن مضيف Android Auto يرتبط بها؛ المضيف يُتحقق منه في createHostValidator -->
+        <service
+            android:name="com.ozcar.feature.car.service.OzCarAppService"
+            android:exported="true"
+            android:label="@string/car_app_name">
+            <intent-filter>
+                <action android:name="androidx.car.app.CarAppService" />
+                <category android:name="androidx.car.app.category.NAVIGATION" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name="com.ozcar.feature.car.service.StreamForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the Android Auto app-streaming session alive while driving" />
+        </service>
+
+        <meta-data
+            android:name="androidx.car.app.minCarApiLevel"
+            android:value="5" />
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/automotive_app_desc" />
+    </application>
+</manifest>

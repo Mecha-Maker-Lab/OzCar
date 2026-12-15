@@ -17,6 +17,7 @@ import com.ozcar.core.data.state.DataStoreAppStateRepository
 import com.ozcar.core.data.sync.DriveApi
 import com.ozcar.core.data.sync.DriveSyncRepository
 import com.ozcar.core.data.sync.HttpDriveApi
+import com.ozcar.core.domain.di.ApplicationScope
 import com.ozcar.core.domain.di.DefaultDispatcher
 import com.ozcar.core.domain.di.IoDispatcher
 import com.ozcar.core.domain.di.MainDispatcher
@@ -35,7 +36,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import java.util.UUID
 import javax.inject.Qualifier
 import javax.inject.Singleton
@@ -56,6 +59,9 @@ object DataProvidesModule {
     @Provides @DefaultDispatcher fun defaultDispatcher(): CoroutineDispatcher = Dispatchers.Default
 
     @Provides @MainDispatcher fun mainDispatcher(): CoroutineDispatcher = Dispatchers.Main
+
+    @Provides @Singleton @ApplicationScope
+    fun appScope(@DefaultDispatcher dispatcher: CoroutineDispatcher): CoroutineScope = CoroutineScope(SupervisorJob() + dispatcher)
 
     @Provides fun clock(): Clock = Clock { System.currentTimeMillis() }
 

@@ -47,4 +47,8 @@ internal object SystemTweaks {
         Shell.run("cmd", "appops", "set", packageName, "RUN_ANY_IN_BACKGROUND", "allow")
         return idle.code == 0
     }
+
+    /** يمنح إذن الرسم فوق التطبيقات (لطبقة التصحيح على شاشة السيارة فقط). */
+    fun grantOverlay(packageName: String): Boolean =
+        Shell.run("appops", "set", packageName, "SYSTEM_ALERT_WINDOW", "allow").code == 0
 }

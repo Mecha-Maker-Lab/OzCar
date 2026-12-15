@@ -16,3 +16,8 @@ annotation class DefaultDispatcher
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class MainDispatcher
+
+/** نطاق روتينات بعمر التطبيق، للأعمال التي يجب أن تكتمل بعد انتهاء شاشة أو جلسة (مثل إعادة التطبيق للهاتف). */
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class ApplicationScope

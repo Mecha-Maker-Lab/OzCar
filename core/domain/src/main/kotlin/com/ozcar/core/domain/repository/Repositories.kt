@@ -68,6 +68,9 @@ interface RootGateway {
 
     /** يستثني التطبيق من تحسين البطارية ومن قتل الخلفية (One UI). */
     suspend fun exemptFromBatteryOptimization(packageName: String): Outcome<Unit>
+
+    /** يمنح OzCar إذن الرسم فوق التطبيقات لطبقة التصحيح. */
+    suspend fun grantOverlayPermission(packageName: String): Outcome<Unit>
 }
 
 /** حالة التطبيق المحلية. */

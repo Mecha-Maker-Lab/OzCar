@@ -76,6 +76,11 @@ internal class RootService(
         return SystemTweaks.exemptFromBatteryOptimization(packageName)
     }
 
+    override fun grantOverlayPermission(packageName: String): Boolean {
+        checkCaller()
+        return SystemTweaks.grantOverlay(packageName)
+    }
+
     override fun shutdown() {
         checkCaller()
         releaseAll()

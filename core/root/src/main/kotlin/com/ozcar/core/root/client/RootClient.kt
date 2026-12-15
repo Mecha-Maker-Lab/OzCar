@@ -153,6 +153,11 @@ class RootClient @Inject constructor(
         return if (r is Outcome.Success && r.value) Outcome.Success(Unit) else Outcome.Failure(AppError.Unexpected("battery"))
     }
 
+    override suspend fun grantOverlayPermission(packageName: String): Outcome<Unit> {
+        val r = withService { it.grantOverlayPermission(packageName) }
+        return if (r is Outcome.Success && r.value) Outcome.Success(Unit) else Outcome.Failure(AppError.Unexpected("overlay"))
+    }
+
     private companion object {
         const val ATTACH_TIMEOUT_MS = 10_000L
         const val MAIN_DISPLAY = 0
