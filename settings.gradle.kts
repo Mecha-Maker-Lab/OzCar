@@ -20,7 +20,7 @@ rootProject.name = "OzCar"
 include(":core:domain")
 include(":core:data")
 include(":core:root")
-//TMP include(":designsystem")
+include(":designsystem")
 //TMP include(":feature:car")
 //TMP include(":feature:settings")
 //TMP include(":konsist")
