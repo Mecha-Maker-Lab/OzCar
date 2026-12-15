@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- الرئيسية: المفضلة -->
+    <string name="home_title">Car favorites</string>
+    <string name="home_subtitle">These apps appear on your car screen in this order.</string>
+    <string name="home_add">Add app</string>
+    <string name="home_add_first">Add first favorite</string>
+    <string name="home_empty_title">Your car grid is empty</string>
+    <string name="home_empty_message">Pick the apps you want to open on the car screen.</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_move_up">Move up</string>
+    <string name="home_move_down">Move down</string>
+    <string name="home_remove">Remove</string>
+    <string name="home_item_actions">Actions for %1$s</string>
+    <string name="home_remove_title">Remove from favorites?</string>
+    <string name="home_remove_message">%1$s will disappear from the car grid. The app stays installed on your phone.</string>
+    <string name="home_removed">Removed %1$s</string>
+    <string name="home_undo">Undo</string>
+    <string name="home_not_installed">Not installed</string>
+    <string name="home_error_title">Favorites could not load</string>
+    <string name="home_error_message">Try again. Your list is safe on this phone.</string>
+    <string name="home_loading">Loading favorites</string>
+    <string name="home_root_card_title">Root access needed</string>
+    <string name="home_root_card_message">OzCar uses root to show apps on the car screen. Grant it once from Settings.</string>
+    <string name="home_open_setup">Open setup</string>
+    <string name="home_oz_description">Oz the robot</string>
+
+    <!-- اختيار التطبيقات -->
+    <string name="picker_title">Add an app</string>
+    <string name="picker_search">Search apps</string>
+    <string name="picker_clear">Clear search</string>
+    <string name="picker_empty_title">No matching apps</string>
+    <string name="picker_empty_message">Try a shorter name.</string>
+    <string name="picker_added">Added</string>
+    <string name="picker_add_action">Add %1$s</string>
+    <string name="picker_loading">Loading apps</string>
+
+    <!-- الإعدادات -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_back">Back</string>
+    <string name="section_car_setup">Car setup</string>
+    <string name="section_input">Text input in the car</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="section_sync">Google Drive sync</string>
+    <string name="section_ads">Ads</string>
+    <string name="section_support">Support</string>
+    <string name="section_data">Your data</string>
+    <string name="section_about">About</string>
+
+    <string name="root_status">Root access</string>
+    <string name="root_granted">Granted</string>
+    <string name="root_denied">Denied. Allow OzCar in your root manager.</string>
+    <string name="root_unavailable">No root found (Magisk, KernelSU or APatch).</string>
+    <string name="root_unknown">Not checked yet</string>
+    <string name="root_checking">Checking…</string>
+    <string name="root_grant">Grant root</string>
+    <string name="aa_dev_title">Android Auto developer settings</string>
+    <string name="aa_dev_message">Turns on developer mode and Unknown sources in Android Auto using root.</string>
+    <string name="aa_dev_action">Enable automatically</string>
+    <string name="aa_dev_done">Enabled. Android Auto will restart.</string>
+    <string name="aa_dev_manual">Could not enable automatically. In Android Auto settings, tap Version 10 times, then open Developer settings and turn on Unknown sources.</string>
+    <string name="battery_title">Keep OzCar running</string>
+    <string name="battery_message">Stops One UI from closing OzCar while driving.</string>
+    <string name="battery_action">Allow background running</string>
+    <string name="battery_done">OzCar is excluded from battery optimization.</string>
+    <string name="debug_overlay">Debug overlay (FPS, resolution, display ID)</string>
+
+    <string name="input_car_keyboard">Keyboard on the car screen</string>
+    <string name="input_phone_keyboard">Phone keyboard</string>
+    <string name="input_voice">Voice input</string>
+    <string name="input_rule">Pick one. Phone keyboard and voice can be on together.</string>
+    <string name="mic_rationale_title">Microphone for voice input</string>
+    <string name="mic_rationale_message">Oz listens only after you tap the mic button in the car, then types what you said in the open app. Nothing is recorded or sent to us.</string>
+    <string name="mic_allow">Allow microphone</string>
+    <string name="mic_denied">Microphone is off. Voice input is hidden.</string>
+
+    <string name="language">Language</string>
+    <string name="language_ar">العربية</string>
+    <string name="language_en">English</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="dark_style">Dark style</string>
+    <string name="dark_pure">Pure black</string>
+    <string name="dark_soft">Soft black</string>
+
+    <string name="sync_toggle">Sync favorites and settings</string>
+    <string name="sync_never">Not synced yet</string>
+    <string name="sync_last">Last sync: %1$s</string>
+    <string name="sync_just_now">just now</string>
+    <string name="sync_now">Sync now</string>
+    <string name="sync_error_offline">No internet. Sync will retry when you are online.</string>
+    <string name="sync_error_auth">Google Drive access was removed. Local data is safe.</string>
+    <string name="sync_error_storage">Google Drive storage is full. Free some space and retry.</string>
+    <string name="sync_error_update">A newer OzCar version synced this data. Update OzCar to continue.</string>
+    <string name="sync_error_other">Sync failed. Try again.</string>
+    <string name="sync_reconnect">Reconnect</string>
+    <string name="sync_retry">Retry</string>
+    <string name="sync_note">Data goes to a hidden folder in your own Google Drive. We never see it.</string>
+
+    <string name="ads_rewarded">Watch an ad for 24 hours without banners</string>
+    <string name="ads_rewarded_unavailable">No ad available right now. Try again later.</string>
+    <string name="ads_free_until">No banners until %1$s</string>
+    <string name="ads_note">Ads appear only on phone screens, never on the car screen.</string>
+
+    <string name="share_app">Share OzCar</string>
+    <string name="contact_us">Contact us</string>
+    <string name="attach_crash_log">Attach the crash log</string>
+    <string name="more_apps">More apps by Mecha Maker Lab</string>
+    <string name="clear_phone">Clear data from this phone</string>
+    <string name="clear_phone_drive">Clear data from this phone and Google Drive</string>
+    <string name="clear_title">Clear all data?</string>
+    <string name="clear_message">Favorites and settings will be deleted. This cannot be undone.</string>
+    <string name="clear_confirm">Clear</string>
+    <string name="cancel">Cancel</string>
+    <string name="cleared">Data cleared</string>
+    <string name="licenses">Open-source licenses</string>
+    <string name="privacy">Privacy policy</string>
+    <string name="version_format">%1$s · by MMLab</string>
+
+    <string name="gate_title">For grown-ups</string>
+    <string name="gate_question">What is %1$s + %2$s?</string>
+    <string name="gate_answer">Answer</string>
+    <string name="gate_wrong">Not quite. Try again.</string>
+    <string name="gate_continue">Continue</string>
+
+    <string name="shortcuts_title">Keyboard shortcuts</string>
+    <string name="shortcut_new">Ctrl + N: add an app</string>
+    <string name="shortcut_search">Ctrl + F: search apps</string>
+    <string name="shortcut_back">Esc: back</string>
+    <string name="shortcut_list">Ctrl + /: this list</string>
+    <string name="close">Close</string>
+
+    <plurals name="favorites_count">
+        <item quantity="one">%1$s app</item>
+        <item quantity="other">%1$s apps</item>
+    </plurals>
+    <plurals name="minutes_ago">
+        <item quantity="one">%1$s minute ago</item>
+        <item quantity="other">%1$s minutes ago</item>
+    </plurals>
+    <plurals name="hours_ago">
+        <item quantity="one">%1$s hour ago</item>
+        <item quantity="other">%1$s hours ago</item>
+    </plurals>
+</resources>
