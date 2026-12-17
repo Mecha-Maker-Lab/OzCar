@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- لمعرفة هل تطبيق Shizuku مثبّت (رؤية الحزم من Android 11) -->
+    <queries>
+        <package android:name="moe.shizuku.privileged.api" />
+    </queries>
+
+    <application>
+        <!-- نقطة استلام Binder من عملية الجذر. غير مُصدَّر: لا تصل إليه إلا عملية root نفسها. -->
+        <provider
+            android:name="com.ozcar.core.root.client.RootBinderProvider"
+            android:authorities="${applicationId}.rootbridge"
+            android:exported="false" />
+
+        <!--
+            مزوّد Shizuku: يستلم منه التطبيق اتصال Shizuku عند بدئه.
+            مُصدَّر لأن تطبيق Shizuku يتصل به، لكنه محمي بإذن نظام لا يملكه إلا النظام وShizuku (shell).
+        -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+    </application>
+</manifest>

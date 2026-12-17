@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_title">مفضلة السيارة</string>
+    <string name="home_subtitle">تظهر هذه التطبيقات على شاشة السيارة بهذا الترتيب.</string>
+    <string name="home_add">إضافة تطبيق</string>
+    <string name="home_add_first">إضافة أول تطبيق</string>
+    <string name="home_empty_title">شبكة السيارة فارغة</string>
+    <string name="home_empty_message">اختيار التطبيقات التي ستُفتح على شاشة السيارة.</string>
+    <string name="home_settings">الإعدادات</string>
+    <string name="home_move_up">نقل للأعلى</string>
+    <string name="home_move_down">نقل للأسفل</string>
+    <string name="home_remove">إزالة</string>
+    <string name="home_item_actions">إجراءات %1$s</string>
+    <string name="home_remove_title">إزالة من المفضلة؟</string>
+    <string name="home_remove_message">سيختفي %1$s من شبكة السيارة، ويبقى مثبتًا على الهاتف.</string>
+    <string name="home_removed">أُزيل %1$s</string>
+    <string name="home_undo">تراجع</string>
+    <string name="home_not_installed">غير مثبت</string>
+    <string name="home_error_title">تعذّر تحميل المفضلة</string>
+    <string name="home_error_message">إعادة المحاولة ممكنة، والقائمة محفوظة على الهاتف.</string>
+    <string name="home_loading">جارٍ تحميل المفضلة</string>
+    <string name="home_root_card_title">صلاحية التحكم مطلوبة</string>
+    <string name="home_root_card_message">يحتاج OzCar صلاحية root أو تطبيق Shizuku لعرض التطبيقات على شاشة السيارة. فعّلها مرة واحدة من الإعدادات.</string>
+    <string name="home_open_setup">فتح الإعداد</string>
+    <string name="home_oz_description">الروبوت أوز</string>
+
+    <string name="picker_title">إضافة تطبيق</string>
+    <string name="picker_search">بحث في التطبيقات</string>
+    <string name="picker_clear">مسح البحث</string>
+    <string name="picker_empty_title">لا توجد تطبيقات مطابقة</string>
+    <string name="picker_empty_message">تجربة اسم أقصر.</string>
+    <string name="picker_added">مُضاف</string>
+    <string name="picker_add_action">إضافة %1$s</string>
+    <string name="picker_loading">جارٍ تحميل التطبيقات</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_back">رجوع</string>
+    <string name="section_car_setup">إعداد السيارة</string>
+    <string name="section_input">إدخال النص في السيارة</string>
+    <string name="section_appearance">المظهر</string>
+    <string name="section_sync">المزامنة مع Google Drive</string>
+    <string name="section_ads">الإعلانات</string>
+    <string name="section_support">الدعم</string>
+    <string name="section_data">بياناتك</string>
+    <string name="section_about">حول التطبيق</string>
+
+    <string name="root_status">صلاحية التحكم</string>
+    <string name="root_granted">ممنوحة عبر root</string>
+    <string name="root_denied">مرفوضة. اسمح لـ OzCar من نافذة Shizuku أو من مدير root، ثم اضغط «منح الصلاحية» مرة أخرى.</string>
+    <string name="root_unavailable">لا يوجد root ولا Shizuku يعمل. ثبّت Shizuku وشغّله عبر Wireless debugging، ثم اضغط «منح الصلاحية».</string>
+    <string name="root_unknown">لم يُفحص بعد</string>
+    <string name="root_checking">جارٍ الفحص…</string>
+    <string name="root_grant">منح الصلاحية</string>
+    <string name="aa_dev_title">إعدادات مطوّر Android Auto</string>
+    <string name="aa_dev_message">تفعيل وضع المطوّر و"مصادر غير معروفة" في Android Auto تلقائيًا (يتطلب root).</string>
+    <string name="aa_dev_action">تفعيل تلقائي</string>
+    <string name="aa_dev_done">تم التفعيل. سيُعاد تشغيل Android Auto.</string>
+    <string name="aa_dev_manual">تعذّر التفعيل التلقائي. في إعدادات Android Auto: الضغط على "الإصدار" 10 مرات، ثم فتح إعدادات المطوّر وتفعيل "مصادر غير معروفة".</string>
+    <string name="battery_title">إبقاء OzCar يعمل</string>
+    <string name="battery_message">يمنع One UI من إغلاق OzCar أثناء القيادة.</string>
+    <string name="battery_action">السماح بالعمل في الخلفية</string>
+    <string name="battery_done">OzCar مستثنى من تحسين البطارية.</string>
+    <string name="debug_overlay">طبقة التصحيح (FPS والدقة ومعرّف الشاشة)</string>
+
+    <string name="input_car_keyboard">لوحة مفاتيح على شاشة السيارة</string>
+    <string name="input_phone_keyboard">لوحة مفاتيح الهاتف</string>
+    <string name="input_voice">إدخال صوتي</string>
+    <string name="input_rule">اختيار واحد فقط، ويمكن جمع لوحة الهاتف مع الصوت.</string>
+    <string name="mic_rationale_title">الميكروفون للإدخال الصوتي</string>
+    <string name="mic_rationale_message">يستمع أوز فقط بعد الضغط على زر الميكروفون في السيارة، ثم يكتب الكلام في التطبيق المفتوح. لا تسجيل ولا إرسال إلينا.</string>
+    <string name="mic_allow">السماح بالميكروفون</string>
+    <string name="mic_denied">الميكروفون غير مسموح، لذا أُخفي الإدخال الصوتي.</string>
+
+    <string name="language">اللغة</string>
+    <string name="language_system">لغة الهاتف</string>
+    <string name="language_ar">العربية</string>
+    <string name="language_en">English</string>
+    <string name="theme">السمة</string>
+    <string name="theme_system">حسب النظام</string>
+    <string name="theme_light">فاتحة</string>
+    <string name="theme_dark">داكنة</string>
+    <string name="dark_style">نمط الداكن</string>
+    <string name="dark_pure">أسود خالص</string>
+    <string name="dark_soft">أسود ناعم</string>
+
+    <string name="sync_toggle">مزامنة المفضلة والإعدادات</string>
+    <string name="sync_never">لم تتم المزامنة بعد</string>
+    <string name="sync_last">آخر مزامنة: %1$s</string>
+    <string name="sync_just_now">الآن</string>
+    <string name="sync_now">مزامنة الآن</string>
+    <string name="sync_error_offline">لا يوجد اتصال. ستُعاد المحاولة عند الاتصال.</string>
+    <string name="sync_error_auth">أُلغي الوصول إلى Google Drive. البيانات المحلية سليمة.</string>
+    <string name="sync_error_storage">مساحة Google Drive ممتلئة. يلزم تحرير مساحة ثم إعادة المحاولة.</string>
+    <string name="sync_error_update">بيانات المزامنة من إصدار أحدث. يلزم تحديث OzCar للمتابعة.</string>
+    <string name="sync_error_other">فشلت المزامنة. إعادة المحاولة ممكنة.</string>
+    <string name="sync_reconnect">إعادة الربط</string>
+    <string name="sync_retry">إعادة المحاولة</string>
+    <string name="sync_note">تُحفظ البيانات في مجلد مخفي داخل Google Drive الخاص بك، ولا نطّلع عليها.</string>
+
+    <string name="ads_rewarded">مشاهدة إعلان مقابل 24 ساعة بلا إعلانات شريطية</string>
+    <string name="ads_rewarded_unavailable">لا يتوفر إعلان الآن. المحاولة لاحقًا ممكنة.</string>
+    <string name="ads_free_until">بلا إعلانات شريطية حتى %1$s</string>
+    <string name="ads_privacy">خيارات خصوصية الإعلانات</string>
+    <string name="ads_note">تظهر الإعلانات على شاشات الهاتف فقط، ولا تظهر على شاشة السيارة أبدًا.</string>
+
+    <string name="share_app">مشاركة OzCar</string>
+    <string name="contact_us">تواصل معنا</string>
+    <string name="attach_crash_log">إرفاق سجل الأعطال</string>
+    <string name="more_apps">تطبيقات أخرى من Mecha Maker Lab</string>
+    <string name="clear_phone">مسح البيانات من هذا الهاتف</string>
+    <string name="clear_phone_drive">مسح البيانات من الهاتف ومن Google Drive</string>
+    <string name="clear_title">مسح كل البيانات؟</string>
+    <string name="clear_message">ستُحذف المفضلة والإعدادات، ولا يمكن التراجع.</string>
+    <string name="clear_confirm">مسح</string>
+    <string name="cancel">إلغاء</string>
+    <string name="cleared">تم مسح البيانات</string>
+    <string name="licenses">تراخيص المصادر المفتوحة</string>
+    <string name="privacy">سياسة الخصوصية</string>
+    <string name="version_format">%1$s · by MMLab</string>
+
+    <string name="gate_title">للبالغين</string>
+    <string name="gate_question">كم يساوي %1$s + %2$s؟</string>
+    <string name="gate_answer">الإجابة</string>
+    <string name="gate_wrong">إجابة غير صحيحة. محاولة أخرى.</string>
+    <string name="gate_continue">متابعة</string>
+
+    <string name="shortcuts_title">اختصارات لوحة المفاتيح</string>
+    <string name="shortcut_new">Ctrl + N: إضافة تطبيق</string>
+    <string name="shortcut_search">Ctrl + F: البحث في التطبيقات</string>
+    <string name="shortcut_back">Esc: رجوع</string>
+    <string name="shortcut_list">Ctrl + /: هذه القائمة</string>
+    <string name="close">إغلاق</string>
+
+    <plurals name="favorites_count">
+        <item quantity="zero">لا تطبيقات</item>
+        <item quantity="one">تطبيق واحد</item>
+        <item quantity="two">تطبيقان</item>
+        <item quantity="few">%1$s تطبيقات</item>
+        <item quantity="many">%1$s تطبيقًا</item>
+        <item quantity="other">%1$s تطبيق</item>
+    </plurals>
+    <plurals name="minutes_ago">
+        <item quantity="zero">منذ أقل من دقيقة</item>
+        <item quantity="one">منذ دقيقة</item>
+        <item quantity="two">منذ دقيقتين</item>
+        <item quantity="few">منذ %1$s دقائق</item>
+        <item quantity="many">منذ %1$s دقيقة</item>
+        <item quantity="other">منذ %1$s دقيقة</item>
+    </plurals>
+    <plurals name="hours_ago">
+        <item quantity="zero">منذ أقل من ساعة</item>
+        <item quantity="one">منذ ساعة</item>
+        <item quantity="two">منذ ساعتين</item>
+        <item quantity="few">منذ %1$s ساعات</item>
+        <item quantity="many">منذ %1$s ساعة</item>
+        <item quantity="other">منذ %1$s ساعة</item>
+    </plurals>
+    <string name="root_granted_shizuku">ممنوحة عبر Shizuku</string>
+    <string name="shizuku_open">فتح Shizuku</string>
+    <string name="shizuku_note">عبر Shizuku: التطبيقات المحمية (مثل Netflix والبنوك) تظهر سوداء، وفعّل إعدادات مطوّر Android Auto يدويًا. بعد كل إعادة تشغيل للجوال شغّل Shizuku من جديد.</string>
+</resources>

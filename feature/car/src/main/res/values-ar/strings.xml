@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_app_name">أوز كار</string>
+    <string name="car_favorites_title">المفضلة</string>
+    <string name="car_empty_title">لا توجد مفضلة بعد</string>
+    <string name="car_empty_message">اختيار التطبيقات المفضلة يتم من OzCar على الهاتف، وستظهر هنا.</string>
+    <string name="car_all_apps">كل المفضلة</string>
+    <string name="car_back">رجوع</string>
+    <string name="car_home">الرئيسية</string>
+    <string name="car_recents">الأخيرة</string>
+    <string name="car_voice">إدخال صوتي</string>
+    <string name="car_restart">إعادة التشغيل</string>
+    <string name="car_quick_settings">إعدادات سريعة</string>
+    <string name="car_starting">جارٍ فتح التطبيق…</string>
+    <string name="car_app_stopped">توقف التطبيق عن الاستجابة.</string>
+    <string name="car_stream_lost">انقطع البث.</string>
+    <string name="car_error_root_unavailable">لا يوجد root ولا Shizuku يعمل. شغّل Shizuku على الهاتف ثم أعد المحاولة.</string>
+    <string name="car_error_root_denied">رُفضت الصلاحية. اسمح لـ OzCar في Shizuku أو مدير root.</string>
+    <string name="car_error_daemon">توقفت خدمة التحكم. اضغط إعادة التشغيل.</string>
+    <string name="car_error_display">تعذّر إنشاء شاشة السيارة.</string>
+    <string name="car_error_launch">تعذّر فتح التطبيق.</string>
+    <string name="car_error_not_installed">هذا التطبيق لم يعد مثبتًا.</string>
+    <string name="car_error_generic">حدث خطأ. اضغط إعادة التشغيل.</string>
+    <string name="car_recents_empty">لا توجد تطبيقات حديثة في هذه الرحلة.</string>
+    <string name="car_setting_debug">طبقة التصحيح</string>
+    <string name="car_setting_car_keyboard">لوحة مفاتيح على شاشة السيارة</string>
+    <string name="car_setting_phone_keyboard">لوحة مفاتيح الهاتف</string>
+    <string name="car_setting_voice">إدخال صوتي</string>
+    <string name="car_input_section">إدخال النص</string>
+    <string name="car_return_to_phone">نقل التطبيق إلى الهاتف</string>
+    <string name="car_voice_permission">يلزم السماح بالميكروفون في OzCar على الهاتف أولًا.</string>
+    <string name="car_voice_unavailable">الإدخال الصوتي غير متوفر على هذا الهاتف.</string>
+    <string name="car_listening">جارٍ الاستماع…</string>
+    <string name="car_notification_channel">جلسة السيارة</string>
+    <string name="car_notification_text">OzCar متصل بالسيارة.</string>
+    <string name="car_debug_overlay_format">FPS %1$s · %2$d×%3$d · شاشة %4$d</string>
+</resources>

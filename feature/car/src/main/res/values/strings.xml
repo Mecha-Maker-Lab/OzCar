@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_app_name">OzCar</string>
+    <string name="car_favorites_title">Favorites</string>
+    <string name="car_empty_title">No favorites yet</string>
+    <string name="car_empty_message">Pick your favorite apps in OzCar on your phone. They will show up here.</string>
+    <string name="car_all_apps">All favorites</string>
+    <string name="car_back">Back</string>
+    <string name="car_home">Home</string>
+    <string name="car_recents">Recent</string>
+    <string name="car_voice">Voice input</string>
+    <string name="car_restart">Restart</string>
+    <string name="car_quick_settings">Quick settings</string>
+    <string name="car_starting">Opening the app…</string>
+    <string name="car_app_stopped">The app stopped responding.</string>
+    <string name="car_stream_lost">The stream was interrupted.</string>
+    <string name="car_error_root_unavailable">No root and Shizuku is not running. Start Shizuku on the phone and try again.</string>
+    <string name="car_error_root_denied">Access was denied. Allow OzCar in Shizuku or your root manager.</string>
+    <string name="car_error_daemon">The control service stopped. Tap Restart.</string>
+    <string name="car_error_display">Could not create the car display.</string>
+    <string name="car_error_launch">Could not open the app.</string>
+    <string name="car_error_not_installed">This app is no longer installed.</string>
+    <string name="car_error_generic">Something went wrong. Tap Restart.</string>
+    <string name="car_recents_empty">No recent apps in this drive.</string>
+    <string name="car_setting_debug">Debug overlay</string>
+    <string name="car_setting_car_keyboard">Keyboard on car screen</string>
+    <string name="car_setting_phone_keyboard">Phone keyboard</string>
+    <string name="car_setting_voice">Voice input</string>
+    <string name="car_input_section">Text input</string>
+    <string name="car_return_to_phone">Move app to phone</string>
+    <string name="car_voice_permission">Allow the microphone in OzCar on your phone first.</string>
+    <string name="car_voice_unavailable">Voice input is not available on this phone.</string>
+    <string name="car_listening">Listening…</string>
+    <string name="car_notification_channel">Car session</string>
+    <string name="car_notification_text">OzCar is connected to your car.</string>
+    <string name="car_debug_overlay_format">FPS %1$s · %2$d×%3$d · display %4$d</string>
+</resources>

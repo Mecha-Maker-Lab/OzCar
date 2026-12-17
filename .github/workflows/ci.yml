@@ -1,0 +1,112 @@
+# التكامل المستمر: مع كل دفع وطلب دمج نبني ونختبر ونفحص الجودة والأمان.
+# لا أسرار هنا: البناء بلا توقيع.
+name: CI
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # جلب الشيفرة
+      - uses: actions/checkout@v4
+      # JDK 21
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      # ذاكرة Gradle المؤقتة
+      - uses: gradle/actions/setup-gradle@v4
+      # البناء
+      - name: Build debug APK
+        run: ./gradlew :app:assembleFullDebug --stacktrace
+      # اختبارات الوحدة + Konsist + اللقطات
+      - name: Unit, architecture and screenshot tests
+        run: ./gradlew test verifyRoborazziDebug --stacktrace
+      # بوابات التغطية والطفرات
+      - name: Coverage (Kover) and mutation (Pitest)
+        run: ./gradlew :core:domain:koverVerify :core:data:koverVerifyOzcar :core:domain:pitest --stacktrace
+      # جودة الشيفرة
+      - name: Detekt, ktlint, Lint
+        run: ./gradlew detekt spotlessCheck :app:lintFullDebug --stacktrace
+      # رفع التقارير عند الحاجة
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            **/build/reports/**
+            **/build/outputs/roborazzi/**
+
+  security:
+    runs-on: ubuntu-latest
+    # تنزيل قاعدة NVD أول مرة بلا مفتاح API قد يستغرق وقتًا طويلًا
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # البحث عن أسرار مسرّبة في كل التاريخ
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      # قاعدة بيانات الثغرات تُحفظ بين التشغيلات فلا تُنزّل كاملة كل مرة
+      - uses: actions/cache@v4
+        with:
+          path: ~/.gradle/dependency-check-data
+          key: nvd-${{ github.run_id }}
+          restore-keys: nvd-
+      # ثغرات المكتبات المعروفة (OWASP)، وحدة بعد وحدة لأن القاعدة مشتركة
+      - name: OWASP Dependency-Check
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: ./gradlew dependencyCheckAnalyze --no-configuration-cache --no-parallel --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owasp
+          path: '**/build/reports/dependency-check-report.*'
+
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      # KVM لتسريع المحاكي
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      # تثبيت التطبيق على محاكي API 36 والتأكد أنه يفتح بلا أعطال
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          script: |
+            ./gradlew :app:installFullDebug
+            adb shell am start -W -n com.ozcar.app.full/com.ozcar.app.MainActivity
+            sleep 8
+            adb shell pidof com.ozcar.app.full

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OzCar</string>
+    <string name="splash_description">OzCar من MMLab</string>
+    <string name="welcome_title">مرحبًا، أنا أوز</string>
+    <string name="welcome_subtitle">أضع تطبيقاتك المفضلة من الهاتف على شاشة السيارة.</string>
+    <string name="welcome_skip">تخطي</string>
+    <string name="oz_description">الروبوت أوز يلوّح</string>
+    <string name="share_text">OzCar يعرض تطبيقات الهاتف المفضلة على شاشة Android Auto.</string>
+    <string name="share_title">مشاركة OzCar</string>
+    <string name="contact_subject">ملاحظات حول OzCar</string>
+    <string name="contact_body_info">إصدار التطبيق: %1$s\nأندرويد: %2$s\nالجهاز: %3$s\n\n</string>
+    <string name="no_app_to_open">لا يوجد تطبيق يفتح هذا. يلزم تثبيت متصفح أو تطبيق بريد.</string>
+    <string name="safe_mode_title">الوضع الآمن</string>
+    <string name="safe_mode_message">أُغلق OzCar بشكل غير متوقع مرتين، لذا أُوقفت المزامنة والإعلانات في هذه الجلسة.</string>
+    <string name="ad_label">إعلان</string>
+</resources>

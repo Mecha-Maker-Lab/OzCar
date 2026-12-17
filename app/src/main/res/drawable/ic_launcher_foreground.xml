@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- رمز OzCar: شاشة لوحة قيادة مبرشمة بشبكة 2×2 وذراع تثبيت بمفصل -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M32.88,30.24H75.12A5.28,5.28 0,0 1,80.40,35.52V61.92A5.28,5.28 0,0 1,75.12,67.20H32.88A5.28,5.28 0,0 1,27.60,61.92V35.52A5.28,5.28 0,0 1,32.88,30.24Z"/>
+    <path android:fillColor="#0E6E78" android:pathData="M40.80,33.54H50.04A1.98,1.98 0,0 1,52.02,35.52V44.76A1.98,1.98 0,0 1,50.04,46.74H40.80A1.98,1.98 0,0 1,38.82,44.76V35.52A1.98,1.98 0,0 1,40.80,33.54Z"/>
+    <path android:strokeColor="#16161A" android:strokeWidth="2.31" android:pathData="M40.80,33.54H50.04A1.98,1.98 0,0 1,52.02,35.52V44.76A1.98,1.98 0,0 1,50.04,46.74H40.80A1.98,1.98 0,0 1,38.82,44.76V35.52A1.98,1.98 0,0 1,40.80,33.54Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M57.96,33.54H67.20A1.98,1.98 0,0 1,69.18,35.52V44.76A1.98,1.98 0,0 1,67.20,46.74H57.96A1.98,1.98 0,0 1,55.98,44.76V35.52A1.98,1.98 0,0 1,57.96,33.54Z"/>
+    <path android:strokeColor="#16161A" android:strokeWidth="2.31" android:pathData="M57.96,33.54H67.20A1.98,1.98 0,0 1,69.18,35.52V44.76A1.98,1.98 0,0 1,67.20,46.74H57.96A1.98,1.98 0,0 1,55.98,44.76V35.52A1.98,1.98 0,0 1,57.96,33.54Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M40.80,50.70H50.04A1.98,1.98 0,0 1,52.02,52.68V61.92A1.98,1.98 0,0 1,50.04,63.90H40.80A1.98,1.98 0,0 1,38.82,61.92V52.68A1.98,1.98 0,0 1,40.80,50.70Z"/>
+    <path android:strokeColor="#16161A" android:strokeWidth="2.31" android:pathData="M40.80,50.70H50.04A1.98,1.98 0,0 1,52.02,52.68V61.92A1.98,1.98 0,0 1,50.04,63.90H40.80A1.98,1.98 0,0 1,38.82,61.92V52.68A1.98,1.98 0,0 1,40.80,50.70Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M57.96,50.70H67.20A1.98,1.98 0,0 1,69.18,52.68V61.92A1.98,1.98 0,0 1,67.20,63.90H57.96A1.98,1.98 0,0 1,55.98,61.92V52.68A1.98,1.98 0,0 1,57.96,50.70Z"/>
+    <path android:strokeColor="#16161A" android:strokeWidth="2.31" android:pathData="M57.96,50.70H67.20A1.98,1.98 0,0 1,69.18,52.68V61.92A1.98,1.98 0,0 1,67.20,63.90H57.96A1.98,1.98 0,0 1,55.98,61.92V52.68A1.98,1.98 0,0 1,57.96,50.70Z"/>
+    <path android:strokeColor="#16161A" android:strokeWidth="3.96" android:strokeLineJoin="round" android:pathData="M32.88,30.24H75.12A5.28,5.28 0,0 1,80.40,35.52V61.92A5.28,5.28 0,0 1,75.12,67.20H32.88A5.28,5.28 0,0 1,27.60,61.92V35.52A5.28,5.28 0,0 1,32.88,30.24Z"/>
+    <path android:strokeColor="#16161A" android:strokeWidth="3.96" android:strokeLineCap="round" android:pathData="M54,67.20V73.80M44.76,80.40H63.24"/>
+    <path android:fillColor="#16161A" android:pathData="M50.37,75.12a3.63,3.63 0,1 0,7.26,0a3.63,3.63 0,1 0,-7.26,0Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M52.55,75.12a1.45,1.45 0,1 0,2.90,0a1.45,1.45 0,1 0,-2.90,0Z"/>
+    <path android:fillColor="#16161A" android:pathData="M30.57,34.86a1.65,1.65 0,1 0,3.30,0a1.65,1.65 0,1 0,-3.30,0Z"/>
+    <path android:fillColor="#16161A" android:pathData="M74.13,34.86a1.65,1.65 0,1 0,3.30,0a1.65,1.65 0,1 0,-3.30,0Z"/>
+</vector>

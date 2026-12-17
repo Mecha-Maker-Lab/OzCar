@@ -22,3 +22,4 @@ build/
 captures/
 # ملف Firebase يضعه المستخدم محليًا
 google-services.json
+release-out/

@@ -1,0 +1,26 @@
+// إعدادات المشروع: مصادر الإضافات والمكتبات، والوحدات المضمَّنة
+pluginManagement {
+    includeBuild("build-logic")
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    // نمنع الوحدات من تعريف مستودعات خاصة بها
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "OzCar"
+include(":app")
+include(":core:domain")
+include(":core:data")
+include(":core:root")
+include(":designsystem")
+include(":feature:car")
+include(":feature:settings")
+include(":konsist")
